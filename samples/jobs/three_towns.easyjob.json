@@ -1,0 +1,1657 @@
+{
+ "format": "easyjob/1",
+ "id": "three_towns",
+ "name": {
+  "th": "งานในสามเมือง",
+  "en": "Jobs of the three towns",
+  "ms": "Kerja di tiga pekan"
+ },
+ "currency": {
+  "th": "เหรียญ",
+  "en": "coins",
+  "ms": "syiling"
+ },
+ "customers": [
+  {
+   "id": "fatimah",
+   "name": {
+    "th": "ก๊ะฟาตีมะห์",
+    "en": "Kak Fatimah",
+    "ms": "Kak Fatimah"
+   },
+   "look": "hijab",
+   "town": "kampung_bunga",
+   "halal": true
+  },
+  {
+   "id": "pakcik",
+   "name": {
+    "th": "ปะจิอิสมะแอ",
+    "en": "Pak Cik Ismail",
+    "ms": "Pak Cik Ismail"
+   },
+   "look": "kopiah",
+   "town": "kampung_bunga",
+   "halal": true
+  },
+  {
+   "id": "kakna",
+   "name": {
+    "th": "ก๊ะนะ",
+    "en": "Kak Na",
+    "ms": "Kak Na"
+   },
+   "look": "hijab",
+   "town": "kampung_bunga",
+   "halal": true
+  },
+  {
+   "id": "adam",
+   "name": {
+    "th": "อาดัม",
+    "en": "Adam",
+    "ms": "Adam"
+   },
+   "look": "kid",
+   "halal": true
+  },
+  {
+   "id": "aisyah",
+   "name": {
+    "th": "ไอชะฮ์",
+    "en": "Aisyah",
+    "ms": "Aisyah"
+   },
+   "look": "kid",
+   "halal": true
+  },
+  {
+   "id": "vendor",
+   "name": {
+    "th": "ป้าแดง",
+    "en": "Auntie Daeng",
+    "ms": "Mak Cik Daeng"
+   },
+   "look": "auntie"
+  },
+  {
+   "id": "hamid",
+   "name": {
+    "th": "ปะฮามิด",
+    "en": "Pak Hamid",
+    "ms": "Pak Hamid"
+   },
+   "look": "uncle",
+   "halal": true
+  },
+  {
+   "id": "akong",
+   "name": {
+    "th": "อากงเฮง",
+    "en": "Ah Kong Heng",
+    "ms": "Ah Kong Heng"
+   },
+   "look": "elder",
+   "town": "talat_sin_heng"
+  },
+  {
+   "id": "ta_poem",
+   "name": {
+    "th": "ตาเพิ่ม",
+    "en": "Grandpa Poem",
+    "ms": "Tok Poem"
+   },
+   "look": "elder",
+   "town": "ban_na_di"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "songthaew_driver",
+   "kind": "driver",
+   "name": {
+    "th": "คนขับรถสองแถว",
+    "en": "Songthaew driver",
+    "ms": "Pemandu songthaew"
+   },
+   "blurb": {
+    "th": "ขับสาย 1 รับส่งชาวบ้าน เก็บค่ารถ ทอนเงิน ให้ตรงเวลา",
+    "en": "Drive line 1, collect fares, keep time",
+    "ms": "Pandu laluan 1, kutip tambang, tepati masa"
+   },
+   "place": {
+    "town": "ban_na_di",
+    "kind": "stop",
+    "id": "st_bnd",
+    "boardX": 1618
+   },
+   "shift": {
+    "start": "06:00",
+    "end": "18:00",
+    "taskMinutes": 20,
+    "tasks": 4
+   },
+   "wage": {
+    "base": 60,
+    "perTask": 20,
+    "tip": 10,
+    "xp": 12
+   },
+   "ranks": [
+    {
+     "id": "trainee",
+     "name": {
+      "th": "คนขับฝึกหัด",
+      "en": "Trainee driver",
+      "ms": "Pemandu pelatih"
+     },
+     "xp": 0,
+     "pay": 1.0
+    },
+    {
+     "id": "regular",
+     "name": {
+      "th": "คนขับประจำสาย",
+      "en": "Line driver",
+      "ms": "Pemandu tetap"
+     },
+     "xp": 60,
+     "pay": 1.25
+    },
+    {
+     "id": "senior",
+     "name": {
+      "th": "หัวหน้าคิวรถ",
+      "en": "Rank boss",
+      "ms": "Ketua barisan"
+     },
+     "xp": 160,
+     "pay": 1.5
+    },
+    {
+     "id": "owner",
+     "name": {
+      "th": "เจ้าของสายรถ",
+      "en": "Line owner",
+      "ms": "Pemilik laluan"
+     },
+     "xp": 320,
+     "pay": 1.9
+    }
+   ],
+   "cfg": {
+    "kind": "driver",
+    "route": "songthaew_1",
+    "fare": 10,
+    "board": [
+     1,
+     3
+    ],
+    "hop": 20,
+    "stops": [
+     {
+      "id": "st_bnd",
+      "name": {
+       "th": "บ้านนาดี",
+       "en": "Ban Na Di",
+       "ms": "Ban Na Di"
+      }
+     },
+     {
+      "id": "st_kb",
+      "name": {
+       "th": "กำปงบุหงา",
+       "en": "Kampung Bunga",
+       "ms": "Kampung Bunga"
+      }
+     },
+     {
+      "id": "st_tsh",
+      "name": {
+       "th": "ตลาดซินเฮง",
+       "en": "Talat Sin Heng",
+       "ms": "Talat Sin Heng"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "stall_seller",
+   "kind": "seller",
+   "name": {
+    "th": "แม่ค้าแผงฮาลาล",
+    "en": "Halal stall seller",
+    "ms": "Penjual gerai halal"
+   },
+   "blurb": {
+    "th": "ขายอาหารฮาลาลที่แผงกำปงบุหงา หยิบของให้ถูก ตั้งราคาให้ดี",
+    "en": "Serve halal food at the kampung stall, price it right",
+    "ms": "Jual makanan halal di gerai kampung"
+   },
+   "place": {
+    "town": "kampung_bunga",
+    "kind": "stall",
+    "id": "halal_stall",
+    "boardX": 150
+   },
+   "shift": {
+    "start": "07:00",
+    "end": "19:00",
+    "taskMinutes": 15,
+    "tasks": 5
+   },
+   "wage": {
+    "base": 50,
+    "perTask": 16,
+    "tip": 8,
+    "xp": 10
+   },
+   "ranks": [
+    {
+     "id": "helper",
+     "name": {
+      "th": "ลูกมือแผง",
+      "en": "Stall helper",
+      "ms": "Pembantu gerai"
+     },
+     "xp": 0,
+     "pay": 1.0
+    },
+    {
+     "id": "seller",
+     "name": {
+      "th": "แม่ค้าประจำ",
+      "en": "Stall keeper",
+      "ms": "Penjaga gerai"
+     },
+     "xp": 50,
+     "pay": 1.2
+    },
+    {
+     "id": "favourite",
+     "name": {
+      "th": "ร้านขาประจำ",
+      "en": "Local favourite",
+      "ms": "Kegemaran ramai"
+     },
+     "xp": 140,
+     "pay": 1.45
+    },
+    {
+     "id": "owner",
+     "name": {
+      "th": "เจ้าของแผง",
+      "en": "Stall owner",
+      "ms": "Pemilik gerai"
+     },
+     "xp": 300,
+     "pay": 1.8
+    }
+   ],
+   "cfg": {
+    "kind": "seller",
+    "shop": "halal_stall",
+    "halal": true,
+    "prices": [
+     0.9,
+     1,
+     1.2
+    ],
+    "stock": [
+     {
+      "item": "roti_mataba",
+      "name": {
+       "th": "มะตะบะไก่",
+       "en": "Chicken murtabak",
+       "ms": "Murtabak ayam"
+      },
+      "cost": 20,
+      "price": 35,
+      "n": 3,
+      "halal": true
+     },
+     {
+      "item": "khao_mok_gai",
+      "name": {
+       "th": "ข้าวหมกไก่",
+       "en": "Chicken biryani",
+       "ms": "Nasi beriani ayam"
+      },
+      "cost": 25,
+      "price": 45,
+      "n": 3,
+      "halal": true
+     },
+     {
+      "item": "cha_chak",
+      "name": {
+       "th": "ชาชัก",
+       "en": "Pulled tea",
+       "ms": "Teh tarik"
+      },
+      "cost": 6,
+      "price": 15,
+      "n": 4,
+      "halal": true
+     },
+     {
+      "item": "roti",
+      "name": {
+       "th": "โรตี",
+       "en": "Roti",
+       "ms": "Roti"
+      },
+      "cost": 8,
+      "price": 15,
+      "n": 2,
+      "halal": true
+     },
+     {
+      "item": "grilled_fish",
+      "name": {
+       "th": "ปลาเผา",
+       "en": "Grilled fish",
+       "ms": "Ikan bakar"
+      },
+      "cost": 40,
+      "price": 70,
+      "n": 2,
+      "halal": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "clinic_nurse",
+   "kind": "clinic",
+   "name": {
+    "th": "พยาบาลห้องตรวจ",
+    "en": "Clinic nurse",
+    "ms": "Jururawat klinik"
+   },
+   "blurb": {
+    "th": "คัดกรองผู้ป่วย ดูอาการ แนะนำการดูแลที่โรงพยาบาลตลาดซินเฮง",
+    "en": "Triage, read symptoms, give care at the town hospital",
+    "ms": "Saring pesakit, rawat di hospital pekan"
+   },
+   "place": {
+    "town": "talat_sin_heng",
+    "kind": "room",
+    "id": "hospital",
+    "boardX": 1850
+   },
+   "shift": {
+    "start": "08:00",
+    "end": "20:00",
+    "taskMinutes": 25,
+    "tasks": 4
+   },
+   "wage": {
+    "base": 90,
+    "perTask": 24,
+    "tip": 0,
+    "xp": 14
+   },
+   "ranks": [
+    {
+     "id": "intern",
+     "name": {
+      "th": "พยาบาลฝึกงาน",
+      "en": "Intern nurse",
+      "ms": "Jururawat pelatih"
+     },
+     "xp": 0,
+     "pay": 1.0
+    },
+    {
+     "id": "nurse",
+     "name": {
+      "th": "พยาบาลวิชาชีพ",
+      "en": "Registered nurse",
+      "ms": "Jururawat berdaftar"
+     },
+     "xp": 70,
+     "pay": 1.25
+    },
+    {
+     "id": "head",
+     "name": {
+      "th": "หัวหน้าพยาบาล",
+      "en": "Head nurse",
+      "ms": "Ketua jururawat"
+     },
+     "xp": 180,
+     "pay": 1.5
+    },
+    {
+     "id": "doctor",
+     "name": {
+      "th": "หมอประจำคลินิก",
+      "en": "Clinic doctor",
+      "ms": "Doktor klinik"
+     },
+     "xp": 360,
+     "pay": 2.0
+    }
+   ],
+   "cfg": {
+    "kind": "clinic",
+    "dx": [
+     {
+      "id": "cold",
+      "name": {
+       "th": "ไข้หวัด",
+       "en": "Common cold",
+       "ms": "Selsema"
+      }
+     },
+     {
+      "id": "heat",
+      "name": {
+       "th": "เพลียแดด",
+       "en": "Heat exhaustion",
+       "ms": "Keletihan haba"
+      }
+     },
+     {
+      "id": "tummy",
+      "name": {
+       "th": "อาหารไม่ย่อย",
+       "en": "Upset stomach",
+       "ms": "Senak perut"
+      }
+     },
+     {
+      "id": "sprain",
+      "name": {
+       "th": "ข้อเท้าแพลง",
+       "en": "Sprained ankle",
+       "ms": "Pergelangan terseliuh"
+      }
+     },
+     {
+      "id": "rash",
+      "name": {
+       "th": "ผื่นแพ้ยุง",
+       "en": "Mosquito-bite rash",
+       "ms": "Ruam gigitan nyamuk"
+      }
+     },
+     {
+      "id": "dengue",
+      "name": {
+       "th": "สงสัยไข้เลือดออก",
+       "en": "Possible dengue",
+       "ms": "Disyaki denggi"
+      }
+     }
+    ],
+    "care": [
+     {
+      "id": "rest_fluids",
+      "name": {
+       "th": "พักผ่อน ดื่มน้ำมากๆ",
+       "en": "Rest and fluids",
+       "ms": "Rehat dan minum air"
+      }
+     },
+     {
+      "id": "ors",
+      "name": {
+       "th": "ผงเกลือแร่ ที่ร่ม",
+       "en": "Rehydration salts, shade",
+       "ms": "Garam rehidrasi, tempat teduh"
+      }
+     },
+     {
+      "id": "ice_wrap",
+      "name": {
+       "th": "ประคบเย็น พันผ้า",
+       "en": "Cold pack and wrap",
+       "ms": "Tuam sejuk dan balut"
+      }
+     },
+     {
+      "id": "calamine",
+      "name": {
+       "th": "ทาโลชั่นแก้คัน",
+       "en": "Soothing lotion",
+       "ms": "Losyen penenang"
+      }
+     },
+     {
+      "id": "refer",
+      "name": {
+       "th": "ส่งต่อหมอที่โรงพยาบาลใหญ่",
+       "en": "Refer to the big hospital",
+       "ms": "Rujuk ke hospital besar"
+      }
+     },
+     {
+      "id": "light_food",
+      "name": {
+       "th": "อาหารอ่อน จิบน้ำ",
+       "en": "Light food, sips of water",
+       "ms": "Makanan ringan, minum sikit"
+      }
+     }
+    ],
+    "cases": [
+     {
+      "id": "c1",
+      "complaint": {
+       "th": "น้ำมูกไหล ไอเล็กน้อย",
+       "en": "Runny nose, light cough",
+       "ms": "Hidung berair, batuk sikit"
+      },
+      "clues": [
+       {
+        "th": "ไข้ 37.6",
+        "en": "Temp 37.6",
+        "ms": "Suhu 37.6"
+       },
+       {
+        "th": "กินข้าวได้",
+        "en": "Eating fine",
+        "ms": "Selera baik"
+       }
+      ],
+      "dx": "cold",
+      "triage": "green",
+      "care": "rest_fluids"
+     },
+     {
+      "id": "c2",
+      "complaint": {
+       "th": "ตัวร้อน หน้ามืด หลังทำนากลางแดด",
+       "en": "Dizzy after field work in the sun",
+       "ms": "Pening selepas kerja di sawah"
+      },
+      "clues": [
+       {
+        "th": "ผิวแดง เหงื่อออกมาก",
+        "en": "Flushed, sweating",
+        "ms": "Muka merah, berpeluh"
+       },
+       {
+        "th": "ชีพจรเร็ว",
+        "en": "Fast pulse",
+        "ms": "Nadi laju"
+       }
+      ],
+      "dx": "heat",
+      "triage": "yellow",
+      "care": "ors"
+     },
+     {
+      "id": "c3",
+      "complaint": {
+       "th": "ปวดท้อง จุกเสียด หลังมื้อเย็น",
+       "en": "Tummy ache after dinner",
+       "ms": "Sakit perut selepas makan malam"
+      },
+      "clues": [
+       {
+        "th": "ไม่มีไข้",
+        "en": "No fever",
+        "ms": "Tiada demam"
+       },
+       {
+        "th": "ท้องอืด",
+        "en": "Bloated",
+        "ms": "Kembung"
+       }
+      ],
+      "dx": "tummy",
+      "triage": "green",
+      "care": "light_food"
+     },
+     {
+      "id": "c4",
+      "complaint": {
+       "th": "สะดุดล้มตอนเล่นตะกร้อ",
+       "en": "Tripped playing sepak takraw",
+       "ms": "Jatuh main sepak takraw"
+      },
+      "clues": [
+       {
+        "th": "ข้อเท้าบวม",
+        "en": "Swollen ankle",
+        "ms": "Buku lali bengkak"
+       },
+       {
+        "th": "ยังเดินได้",
+        "en": "Can still walk",
+        "ms": "Masih boleh jalan"
+       }
+      ],
+      "dx": "sprain",
+      "triage": "yellow",
+      "care": "ice_wrap"
+     },
+     {
+      "id": "c5",
+      "complaint": {
+       "th": "คันแขน มีตุ่มเล็กๆ",
+       "en": "Itchy bumps on the arm",
+       "ms": "Bintik gatal di lengan"
+      },
+      "clues": [
+       {
+        "th": "ไม่มีไข้",
+        "en": "No fever",
+        "ms": "Tiada demam"
+       },
+       {
+        "th": "นอนริมคลอง",
+        "en": "Slept by the canal",
+        "ms": "Tidur tepi terusan"
+       }
+      ],
+      "dx": "rash",
+      "triage": "green",
+      "care": "calamine"
+     },
+     {
+      "id": "c6",
+      "complaint": {
+       "th": "ไข้สูงสามวัน ปวดเมื่อยตัว",
+       "en": "High fever for three days, aches",
+       "ms": "Demam tinggi tiga hari"
+      },
+      "clues": [
+       {
+        "th": "ไข้ 39.4",
+        "en": "Temp 39.4",
+        "ms": "Suhu 39.4"
+       },
+       {
+        "th": "มีจุดแดงที่แขน",
+        "en": "Red spots on the arm",
+        "ms": "Bintik merah di lengan"
+       }
+      ],
+      "dx": "dengue",
+      "triage": "red",
+      "care": "refer"
+     }
+    ]
+   }
+  },
+  {
+   "id": "school_teacher",
+   "kind": "teacher",
+   "name": {
+    "th": "ครูโรงเรียนบ้านนาดี",
+    "en": "Village school teacher",
+    "ms": "Guru sekolah kampung"
+   },
+   "blurb": {
+    "th": "สอนตามแผน ตอบคำถามนักเรียน แล้วตรวจการบ้าน",
+    "en": "Teach the lesson plan, then grade homework",
+    "ms": "Mengajar dan menanda kerja rumah"
+   },
+   "place": {
+    "town": "ban_na_di",
+    "kind": "room",
+    "id": "school",
+    "boardX": 1795
+   },
+   "shift": {
+    "start": "07:30",
+    "end": "16:00",
+    "taskMinutes": 40,
+    "tasks": 4,
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "wage": {
+    "base": 80,
+    "perTask": 20,
+    "tip": 0,
+    "xp": 14
+   },
+   "ranks": [
+    {
+     "id": "assistant",
+     "name": {
+      "th": "ครูผู้ช่วย",
+      "en": "Assistant teacher",
+      "ms": "Guru pembantu"
+     },
+     "xp": 0,
+     "pay": 1.0
+    },
+    {
+     "id": "teacher",
+     "name": {
+      "th": "ครูประจำชั้น",
+      "en": "Class teacher",
+      "ms": "Guru kelas"
+     },
+     "xp": 70,
+     "pay": 1.25
+    },
+    {
+     "id": "senior",
+     "name": {
+      "th": "ครูชำนาญการ",
+      "en": "Senior teacher",
+      "ms": "Guru kanan"
+     },
+     "xp": 180,
+     "pay": 1.5
+    },
+    {
+     "id": "head",
+     "name": {
+      "th": "ผู้อำนวยการโรงเรียน",
+      "en": "Head teacher",
+      "ms": "Guru besar"
+     },
+     "xp": 360,
+     "pay": 1.9
+    }
+   ],
+   "cfg": {
+    "kind": "teacher",
+    "sheets": 4,
+    "subjects": [
+     {
+      "id": "math",
+      "name": {
+       "th": "คณิตศาสตร์",
+       "en": "Maths",
+       "ms": "Matematik"
+      },
+      "questions": [
+       {
+        "q": {
+         "th": "7 × 8 = ?",
+         "en": "7 × 8 = ?",
+         "ms": "7 × 8 = ?"
+        },
+        "a": {
+         "th": "56",
+         "en": "56",
+         "ms": "56"
+        },
+        "wrong": [
+         {
+          "th": "54",
+          "en": "54",
+          "ms": "54"
+         },
+         {
+          "th": "64",
+          "en": "64",
+          "ms": "64"
+         }
+        ]
+       },
+       {
+        "q": {
+         "th": "มะม่วง 3 กอง กองละ 4 ลูก รวม?",
+         "en": "3 piles of 4 mangoes?",
+         "ms": "3 longgok 4 mangga?"
+        },
+        "a": {
+         "th": "12 ลูก",
+         "en": "12",
+         "ms": "12 biji"
+        },
+        "wrong": [
+         {
+          "th": "7 ลูก",
+          "en": "7",
+          "ms": "7 biji"
+         },
+         {
+          "th": "16 ลูก",
+          "en": "16",
+          "ms": "16 biji"
+         }
+        ]
+       },
+       {
+        "q": {
+         "th": "ครึ่งหนึ่งของ 50 บาท",
+         "en": "Half of 50 baht",
+         "ms": "Separuh 50 baht"
+        },
+        "a": {
+         "th": "25 บาท",
+         "en": "25 baht",
+         "ms": "25 baht"
+        },
+        "wrong": [
+         {
+          "th": "20 บาท",
+          "en": "20 baht",
+          "ms": "20 baht"
+         },
+         {
+          "th": "30 บาท",
+          "en": "30 baht",
+          "ms": "30 baht"
+         }
+        ]
+       },
+       {
+        "q": {
+         "th": "100 − 37 = ?",
+         "en": "100 − 37 = ?",
+         "ms": "100 − 37 = ?"
+        },
+        "a": {
+         "th": "63",
+         "en": "63",
+         "ms": "63"
+        },
+        "wrong": [
+         {
+          "th": "73",
+          "en": "73",
+          "ms": "73"
+         },
+         {
+          "th": "67",
+          "en": "67",
+          "ms": "67"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "thai",
+      "name": {
+       "th": "ภาษาไทย",
+       "en": "Thai",
+       "ms": "Bahasa Thai"
+      },
+      "questions": [
+       {
+        "q": {
+         "th": "คำไหนสะกดถูก",
+         "en": "Which is spelt right (Thai)?",
+         "ms": "Ejaan Thai yang betul?"
+        },
+        "a": {
+         "th": "กะเพรา",
+         "en": "กะเพรา",
+         "ms": "กะเพรา"
+        },
+        "wrong": [
+         {
+          "th": "กระเพรา",
+          "en": "กระเพรา",
+          "ms": "กระเพรา"
+         },
+         {
+          "th": "กะเพา",
+          "en": "กะเพา",
+          "ms": "กะเพา"
+         }
+        ]
+       },
+       {
+        "q": {
+         "th": "ตรงข้ามกับ \"ร้อน\"",
+         "en": "Opposite of hot (Thai)",
+         "ms": "Lawan 'panas' (Thai)"
+        },
+        "a": {
+         "th": "หนาว",
+         "en": "หนาว (cold)",
+         "ms": "หนาว (sejuk)"
+        },
+        "wrong": [
+         {
+          "th": "อุ่น",
+          "en": "อุ่น (warm)",
+          "ms": "อุ่น (suam)"
+         },
+         {
+          "th": "แดด",
+          "en": "แดด (sun)",
+          "ms": "แดด (matahari)"
+         }
+        ]
+       },
+       {
+        "q": {
+         "th": "\"ข้าว\" มีกี่พยางค์",
+         "en": "How many syllables in ข้าว?",
+         "ms": "Berapa suku kata ข้าว?"
+        },
+        "a": {
+         "th": "1 พยางค์",
+         "en": "1",
+         "ms": "1"
+        },
+        "wrong": [
+         {
+          "th": "2 พยางค์",
+          "en": "2",
+          "ms": "2"
+         },
+         {
+          "th": "3 พยางค์",
+          "en": "3",
+          "ms": "3"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "english",
+      "name": {
+       "th": "ภาษาอังกฤษ",
+       "en": "English",
+       "ms": "Bahasa Inggeris"
+      },
+      "questions": [
+       {
+        "q": {
+         "th": "\"ปลา\" ภาษาอังกฤษคือ",
+         "en": "Thai ปลา in English",
+         "ms": "ปลา dalam bahasa Inggeris"
+        },
+        "a": {
+         "th": "fish",
+         "en": "fish",
+         "ms": "fish"
+        },
+        "wrong": [
+         {
+          "th": "bird",
+          "en": "bird",
+          "ms": "bird"
+         },
+         {
+          "th": "rice",
+          "en": "rice",
+          "ms": "rice"
+         }
+        ]
+       },
+       {
+        "q": {
+         "th": "I ___ a student.",
+         "en": "I ___ a student.",
+         "ms": "I ___ a student."
+        },
+        "a": {
+         "th": "am",
+         "en": "am",
+         "ms": "am"
+        },
+        "wrong": [
+         {
+          "th": "is",
+          "en": "is",
+          "ms": "is"
+         },
+         {
+          "th": "are",
+          "en": "are",
+          "ms": "are"
+         }
+        ]
+       },
+       {
+        "q": {
+         "th": "พหูพจน์ของ bus",
+         "en": "Plural of bus",
+         "ms": "Jamak bus"
+        },
+        "a": {
+         "th": "buses",
+         "en": "buses",
+         "ms": "buses"
+        },
+        "wrong": [
+         {
+          "th": "buss",
+          "en": "buss",
+          "ms": "buss"
+         },
+         {
+          "th": "bus",
+          "en": "bus",
+          "ms": "bus"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "malay",
+      "name": {
+       "th": "ภาษามลายู",
+       "en": "Malay",
+       "ms": "Bahasa Melayu"
+      },
+      "questions": [
+       {
+        "q": {
+         "th": "\"terima kasih\" แปลว่า",
+         "en": "terima kasih means",
+         "ms": "Maksud terima kasih"
+        },
+        "a": {
+         "th": "ขอบคุณ",
+         "en": "thank you",
+         "ms": "terima kasih"
+        },
+        "wrong": [
+         {
+          "th": "สวัสดี",
+          "en": "hello",
+          "ms": "helo"
+         },
+         {
+          "th": "ลาก่อน",
+          "en": "goodbye",
+          "ms": "selamat tinggal"
+         }
+        ]
+       },
+       {
+        "q": {
+         "th": "\"ikan\" คือ",
+         "en": "ikan is",
+         "ms": "ikan ialah"
+        },
+        "a": {
+         "th": "ปลา",
+         "en": "fish",
+         "ms": "ikan"
+        },
+        "wrong": [
+         {
+          "th": "ไก่",
+          "en": "chicken",
+          "ms": "ayam"
+         },
+         {
+          "th": "ข้าว",
+          "en": "rice",
+          "ms": "nasi"
+         }
+        ]
+       },
+       {
+        "q": {
+         "th": "\"satu, dua, ...\" ต่อไปคือ",
+         "en": "satu, dua, … next?",
+         "ms": "satu, dua, … seterusnya?"
+        },
+        "a": {
+         "th": "tiga",
+         "en": "tiga",
+         "ms": "tiga"
+        },
+        "wrong": [
+         {
+          "th": "lima",
+          "en": "lima",
+          "ms": "lima"
+         },
+         {
+          "th": "empat",
+          "en": "empat",
+          "ms": "empat"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "science",
+      "name": {
+       "th": "วิทยาศาสตร์",
+       "en": "Science",
+       "ms": "Sains"
+      },
+      "questions": [
+       {
+        "q": {
+         "th": "ต้นข้าวต้องการอะไรเพื่อสร้างอาหาร",
+         "en": "What do rice plants need to make food?",
+         "ms": "Padi perlu apa untuk buat makanan?"
+        },
+        "a": {
+         "th": "แสงแดดและน้ำ",
+         "en": "Sunlight and water",
+         "ms": "Cahaya matahari dan air"
+        },
+        "wrong": [
+         {
+          "th": "ความมืด",
+          "en": "Darkness",
+          "ms": "Gelap"
+         },
+         {
+          "th": "ทรายอย่างเดียว",
+          "en": "Only sand",
+          "ms": "Pasir sahaja"
+         }
+        ]
+       },
+       {
+        "q": {
+         "th": "น้ำเดือดที่กี่องศาเซลเซียส",
+         "en": "Water boils at … °C",
+         "ms": "Air mendidih pada … °C"
+        },
+        "a": {
+         "th": "100",
+         "en": "100",
+         "ms": "100"
+        },
+        "wrong": [
+         {
+          "th": "50",
+          "en": "50",
+          "ms": "50"
+         },
+         {
+          "th": "0",
+          "en": "0",
+          "ms": "0"
+         }
+        ]
+       },
+       {
+        "q": {
+         "th": "ปลาหายใจด้วยอะไร",
+         "en": "Fish breathe with…",
+         "ms": "Ikan bernafas dengan…"
+        },
+        "a": {
+         "th": "เหงือก",
+         "en": "Gills",
+         "ms": "Insang"
+        },
+        "wrong": [
+         {
+          "th": "ปอด",
+          "en": "Lungs",
+          "ms": "Paru-paru"
+         },
+         {
+          "th": "ครีบ",
+          "en": "Fins",
+          "ms": "Sirip"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "hotel_staff",
+   "kind": "hotel",
+   "name": {
+    "th": "พนักงานโรงแรม",
+    "en": "Hotel staff",
+    "ms": "Kakitangan hotel"
+   },
+   "blurb": {
+    "th": "เช็กอินแขก ทำความสะอาดห้อง ดูแลคำขอ",
+    "en": "Check guests in, make up rooms, handle requests",
+    "ms": "Daftar tetamu, kemas bilik, layan permintaan"
+   },
+   "place": {
+    "town": "talat_sin_heng",
+    "kind": "room",
+    "id": "hotel",
+    "boardX": 2300
+   },
+   "shift": {
+    "start": "06:00",
+    "end": "22:00",
+    "taskMinutes": 20,
+    "tasks": 6
+   },
+   "wage": {
+    "base": 70,
+    "perTask": 14,
+    "tip": 10,
+    "xp": 10
+   },
+   "ranks": [
+    {
+     "id": "bellhop",
+     "name": {
+      "th": "พนักงานยกกระเป๋า",
+      "en": "Bellhop",
+      "ms": "Budak loceng"
+     },
+     "xp": 0,
+     "pay": 1.0
+    },
+    {
+     "id": "front",
+     "name": {
+      "th": "พนักงานต้อนรับ",
+      "en": "Front desk",
+      "ms": "Penyambut tetamu"
+     },
+     "xp": 60,
+     "pay": 1.2
+    },
+    {
+     "id": "super",
+     "name": {
+      "th": "หัวหน้าแม่บ้าน",
+      "en": "Housekeeping lead",
+      "ms": "Ketua pengemasan"
+     },
+     "xp": 160,
+     "pay": 1.45
+    },
+    {
+     "id": "manager",
+     "name": {
+      "th": "ผู้จัดการโรงแรม",
+      "en": "Hotel manager",
+      "ms": "Pengurus hotel"
+     },
+     "xp": 330,
+     "pay": 1.85
+    }
+   ],
+   "cfg": {
+    "kind": "hotel",
+    "rooms": [
+     "101",
+     "102",
+     "103",
+     "201",
+     "202",
+     "203"
+    ],
+    "amenities": [
+     {
+      "id": "towel",
+      "name": {
+       "th": "ผ้าเช็ดตัว",
+       "en": "Towel",
+       "ms": "Tuala"
+      }
+     },
+     {
+      "id": "pillow",
+      "name": {
+       "th": "หมอนเพิ่ม",
+       "en": "Extra pillow",
+       "ms": "Bantal tambahan"
+      }
+     },
+     {
+      "id": "water",
+      "name": {
+       "th": "น้ำดื่ม",
+       "en": "Drinking water",
+       "ms": "Air minuman"
+      }
+     },
+     {
+      "id": "halal_meal",
+      "name": {
+       "th": "ข้าวกล่องฮาลาล",
+       "en": "Halal meal box",
+       "ms": "Bekal halal"
+      }
+     },
+     {
+      "id": "fan",
+      "name": {
+       "th": "พัดลม",
+       "en": "Fan",
+       "ms": "Kipas"
+      }
+     },
+     {
+      "id": "map",
+      "name": {
+       "th": "แผนที่เมือง",
+       "en": "Town map",
+       "ms": "Peta pekan"
+      }
+     }
+    ],
+    "requests": [
+     {
+      "id": "r1",
+      "ask": {
+       "th": "ขอผ้าเช็ดตัวเพิ่มอีกผืน",
+       "en": "One more towel, please",
+       "ms": "Satu lagi tuala, ya"
+      },
+      "need": "towel"
+     },
+     {
+      "id": "r2",
+      "ask": {
+       "th": "หมอนแข็งไป ขอใบนุ่มๆ",
+       "en": "Could I get a softer pillow?",
+       "ms": "Boleh dapat bantal lembut?"
+      },
+      "need": "pillow"
+     },
+     {
+      "id": "r3",
+      "ask": {
+       "th": "ขออาหารเช้าแบบฮาลาลได้ไหม",
+       "en": "Do you have a halal breakfast?",
+       "ms": "Ada sarapan halal?"
+      },
+      "need": "halal_meal"
+     },
+     {
+      "id": "r4",
+      "ask": {
+       "th": "ห้องร้อนจัง มีพัดลมไหม",
+       "en": "The room is hot, any fan?",
+       "ms": "Bilik panas, ada kipas?"
+      },
+      "need": "fan"
+     },
+     {
+      "id": "r5",
+      "ask": {
+       "th": "ไปตลาดเช้ายังไง",
+       "en": "How do I get to the morning market?",
+       "ms": "Macam mana ke pasar pagi?"
+      },
+      "need": "map"
+     },
+     {
+      "id": "r6",
+      "ask": {
+       "th": "หิวน้ำ ขอน้ำเย็นขวดหนึ่ง",
+       "en": "Thirsty, a cold bottle of water?",
+       "ms": "Dahaga, sebotol air sejuk?"
+      },
+      "need": "water"
+     }
+    ],
+    "clean": [
+     {
+      "id": "open_window",
+      "name": {
+       "th": "เปิดหน้าต่างระบายอากาศ",
+       "en": "Air the room",
+       "ms": "Buka tingkap"
+      }
+     },
+     {
+      "id": "strip_bed",
+      "name": {
+       "th": "ถอดผ้าปูที่นอน",
+       "en": "Strip the bed",
+       "ms": "Tanggal cadar"
+      }
+     },
+     {
+      "id": "sweep",
+      "name": {
+       "th": "กวาดถูพื้น",
+       "en": "Sweep and mop",
+       "ms": "Sapu dan mop"
+      }
+     },
+     {
+      "id": "make_bed",
+      "name": {
+       "th": "ปูเตียงใหม่",
+       "en": "Make the bed",
+       "ms": "Kemas katil"
+      }
+     },
+     {
+      "id": "towels",
+      "name": {
+       "th": "วางผ้าเช็ดตัวใหม่",
+       "en": "Fresh towels",
+       "ms": "Tuala baharu"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fisher",
+   "kind": "fisher",
+   "name": {
+    "th": "ชาวประมงพื้นบ้าน",
+    "en": "Small-boat fisher",
+    "ms": "Nelayan pantai"
+   },
+   "blurb": {
+    "th": "ออกเรือจากท่ากำปงบุหงา ลากอวน แล้วขายปลาสดที่ท่า",
+    "en": "Sail from the kampung pier, haul, sell the fresh catch",
+    "ms": "Belayar dari jeti, tarik pukat, jual ikan segar"
+   },
+   "place": {
+    "town": "kampung_bunga",
+    "kind": "pier",
+    "id": "pier_kb",
+    "boardX": 1745
+   },
+   "shift": {
+    "start": "05:00",
+    "end": "17:30",
+    "taskMinutes": 30,
+    "tasks": 6
+   },
+   "wage": {
+    "base": 0,
+    "perTask": 10,
+    "tip": 6,
+    "xp": 12
+   },
+   "ranks": [
+    {
+     "id": "deckhand",
+     "name": {
+      "th": "ลูกเรือ",
+      "en": "Deckhand",
+      "ms": "Awak-awak"
+     },
+     "xp": 0,
+     "pay": 1.0
+    },
+    {
+     "id": "fisher",
+     "name": {
+      "th": "ชาวประมง",
+      "en": "Fisher",
+      "ms": "Nelayan"
+     },
+     "xp": 60,
+     "pay": 1.2
+    },
+    {
+     "id": "skipper",
+     "name": {
+      "th": "ไต้ก๋งเรือ",
+      "en": "Skipper",
+      "ms": "Tekong"
+     },
+     "xp": 170,
+     "pay": 1.45
+    },
+    {
+     "id": "owner",
+     "name": {
+      "th": "เจ้าของเรือ",
+      "en": "Boat owner",
+      "ms": "Pemilik bot"
+     },
+     "xp": 340,
+     "pay": 1.8
+    }
+   ],
+   "cfg": {
+    "kind": "fisher",
+    "trip": "sea_trip",
+    "stale": 0.08,
+    "spots": [
+     {
+      "id": "open_sea",
+      "name": {
+       "th": "กลางทะเล",
+       "en": "Open sea",
+       "ms": "Laut lepas"
+      },
+      "kind": "sea",
+      "hint": {
+       "th": "ปลาทูชุม",
+       "en": "mackerel run",
+       "ms": "banyak kembung"
+      }
+     },
+     {
+      "id": "reef",
+      "name": {
+       "th": "แนวปะการัง",
+       "en": "Coral reef",
+       "ms": "Terumbu karang"
+      },
+      "kind": "reef",
+      "hint": {
+       "th": "ปลาเก๋า ปลานกแก้ว",
+       "en": "grouper, parrotfish",
+       "ms": "kerapu, bayan"
+      }
+     },
+     {
+      "id": "deep_sea",
+      "name": {
+       "th": "ทะเลลึก",
+       "en": "Deep water",
+       "ms": "Laut dalam"
+      },
+      "kind": "deep",
+      "hint": {
+       "th": "ปลาอินทรี คลื่นแรง",
+       "en": "king mackerel, rough",
+       "ms": "tenggiri, berombak"
+      }
+     }
+    ],
+    "fish": [
+     {
+      "item": "pla_tu",
+      "name": {
+       "th": "ปลาทู",
+       "en": "Short mackerel",
+       "ms": "Ikan kembung"
+      },
+      "price": 25,
+      "where": [
+       "sea"
+      ],
+      "weight": 6
+     },
+     {
+      "item": "pla_kapong",
+      "name": {
+       "th": "ปลากะพง",
+       "en": "Sea bass",
+       "ms": "Ikan siakap"
+      },
+      "price": 60,
+      "where": [
+       "sea"
+      ],
+      "weight": 3
+     },
+     {
+      "item": "pla_insee",
+      "name": {
+       "th": "ปลาอินทรี",
+       "en": "King mackerel",
+       "ms": "Ikan tenggiri"
+      },
+      "price": 90,
+      "where": [
+       "sea",
+       "deep"
+      ],
+      "weight": 2
+     },
+     {
+      "item": "pla_kao",
+      "name": {
+       "th": "ปลาเก๋า",
+       "en": "Grouper",
+       "ms": "Ikan kerapu"
+      },
+      "price": 80,
+      "where": [
+       "reef",
+       "deep"
+      ],
+      "weight": 3
+     },
+     {
+      "item": "pla_nok_kaeo",
+      "name": {
+       "th": "ปลานกแก้ว",
+       "en": "Parrotfish",
+       "ms": "Ikan bayan"
+      },
+      "price": 50,
+      "where": [
+       "reef"
+      ],
+      "weight": 5
+     },
+     {
+      "item": "pla_muek",
+      "name": {
+       "th": "ปลาหมึก",
+       "en": "Squid",
+       "ms": "Sotong"
+      },
+      "price": 55,
+      "where": [
+       "sea",
+       "deep"
+      ],
+      "weight": 4,
+      "night": true
+     },
+     {
+      "item": "kung",
+      "name": {
+       "th": "กุ้ง",
+       "en": "Prawns",
+       "ms": "Udang"
+      },
+      "price": 40,
+      "where": [
+       "reef"
+      ],
+      "weight": 2
+     }
+    ]
+   }
+  }
+ ]
+}

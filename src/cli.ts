@@ -63,5 +63,5 @@ prog.command("init").description("Create a workspace: jobs/ with the sample docu
   const files = await initWorkspace(ws);
   console.log(`workspace ${ws}: ${files.length ? files.join(", ") : "already initialised"}`);
 });
-prog.command("mcp").description("Run the MCP server (stdio; --http --port 9010)").allowUnknownOption().action(async () => { await import("./mcp/server.js"); });
+prog.command("mcp").description("Run the MCP server (stdio; --http --port 9011)").allowUnknownOption().action(async () => { await import("./mcp/server.js"); });
 await prog.parseAsync();

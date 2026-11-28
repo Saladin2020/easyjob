@@ -18,7 +18,7 @@
     "build": "npm run build:core && tsup src/cli.ts src/mcp/server.ts --format esm --dts --clean --out-dir dist",
     "build:core": "node scripts/build-core.mjs",
     "mcp": "tsx src/mcp/server.ts",
-    "mcp:http": "tsx src/mcp/server.ts --http --port 9010",
+    "mcp:http": "tsx src/mcp/server.ts --http --port 9011",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p test/tsconfig.json --noEmit",
     "test": "vitest run",
     "smoke": "node scripts/build-core.mjs --check && node scripts/smoke-cli.mjs"

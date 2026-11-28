@@ -1,6 +1,6 @@
 /**
  * Easy Job MCP server (stdio by default; optional Streamable HTTP).
- *   npx tsx src/mcp/server.ts            npx tsx src/mcp/server.ts --http --port 9010
+ *   npx tsx src/mcp/server.ts            npx tsx src/mcp/server.ts --http --port 9011
  */
 import { createServer } from "node:http";
 import path from "node:path";
@@ -43,7 +43,7 @@ export function createEasyJobMcp(): McpServer {
 
 const argv = process.argv.slice(2);
 const http = argv.includes("--http");
-const port = Number(argv[argv.indexOf("--port") + 1] || 9010);
+const port = Number(argv[argv.indexOf("--port") + 1] || 9011);
 if (http) {
   createServer(async (req, res) => {
     const t = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });

@@ -17,7 +17,7 @@ a **task loop** of short minigames, **wages** (base × rank pay + per-task bonus
 - **CLI:** `node dist/cli.js info | check | jobs | ranks | open | simulate | render | export --preset pixi | init | mcp`
 - **Cross-checks:** `check --items <dir|easyitems.json> --npc village.easynpc.json --activity three_towns.easyactivity.json --rooms building-interiors.json`
   (item ids, halal-only stalls with the Easy Items rule, villager ids, routes / stops / boat trips, room types; content rules: no temple / monk / shrine / scripture text, Thai names in Thai script).
-- **MCP:** `src/mcp/server.ts` (stdio, or `--http --port 9010`): `job_info`, `shift_open`, `simulate_shifts`, `export_pixi`.
+- **MCP:** `src/mcp/server.ts` (stdio, or `--http --port 9011`): `job_info`, `shift_open`, `simulate_shifts`, `export_pixi`.
 - **Text:** every string is `{ th, en, ms }` (Thai script / English / Malay); `tr(name, locale)`.
 
 ## Pixi runtime

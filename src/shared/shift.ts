@@ -89,7 +89,7 @@ export class ShiftSession {
       t = sellerTask(id, cfg, this.stock, pickOne(pool, this.r), this.r);
     } else if (cfg.kind === "clinic") t = clinicTask(id, cfg, this.customer(), this.r);
     else if (cfg.kind === "teacher") {
-      const kids = this.doc.customers.filter((c) => c.look === "kid" || c.look === "student");
+      const kids = this.doc.customers.filter((c) => (cfg.pupils ? cfg.pupils.includes(c.id) : c.look === "kid" || c.look === "student"));
       t = kind === "lesson" ? lessonTask(id, cfg, this.r) : gradingTask(id, cfg, kids.length ? kids : this.doc.customers, this.r);
     } else if (cfg.kind === "hotel") t = hotelTask(id, cfg, this.customer(), this.r, kind as "checkin" | "clean" | "request");
     else if (cfg.kind === "fisher") {

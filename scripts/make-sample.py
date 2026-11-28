@@ -8,7 +8,7 @@ customers = [
   {"id": "pakcik", "name": N("ปะจิอิสมะแอ", "Pak Cik Ismail", "Pak Cik Ismail"), "look": "kopiah", "town": "kampung_bunga", "halal": True},
   {"id": "kakna", "name": N("ก๊ะนะ", "Kak Na", "Kak Na"), "look": "hijab", "town": "kampung_bunga", "halal": True},
   {"id": "adam", "name": N("อาดัม", "Adam", "Adam"), "look": "kid", "halal": True},
-  {"id": "aisyah", "name": N("ไอชะฮ์", "Aisyah", "Aisyah"), "look": "kid", "halal": True},
+  {"id": "aisyah", "name": N("ไอชะฮ์", "Aisyah", "Aisyah"), "look": "hijab", "halal": True},
   {"id": "vendor", "name": N("ป้าแดง", "Auntie Daeng", "Mak Cik Daeng"), "look": "auntie"},
   {"id": "hamid", "name": N("ปะฮามิด", "Pak Hamid", "Pak Hamid"), "look": "uncle", "halal": True},
   {"id": "akong", "name": N("อากงเฮง", "Ah Kong Heng", "Ah Kong Heng"), "look": "elder", "town": "talat_sin_heng"},
@@ -62,7 +62,7 @@ jobs = [
   "shift": {"start": "07:30", "end": "16:00", "taskMinutes": 40, "tasks": 4, "days": [1, 2, 3, 4, 5]},
   "wage": WAGE(80, 20, 0, 14),
   "ranks": ranks(("assistant", ("ครูผู้ช่วย", "Assistant teacher", "Guru pembantu"), 0, 1.0), ("teacher", ("ครูประจำชั้น", "Class teacher", "Guru kelas"), 70, 1.25), ("senior", ("ครูชำนาญการ", "Senior teacher", "Guru kanan"), 180, 1.5), ("head", ("ผู้อำนวยการโรงเรียน", "Head teacher", "Guru besar"), 360, 1.9)),
-  "cfg": {"kind": "teacher", "sheets": 4, "subjects": [
+  "cfg": {"kind": "teacher", "sheets": 4, "pupils": ["adam", "aisyah"], "subjects": [
      {"id": "math", "name": N("คณิตศาสตร์", "Maths", "Matematik"), "questions": [
         {"q": N("7 × 8 = ?", "7 × 8 = ?", "7 × 8 = ?"), "a": N("56", "56", "56"), "wrong": [N("54", "54", "54"), N("64", "64", "64")]},
         {"q": N("มะม่วง 3 กอง กองละ 4 ลูก รวม?", "3 piles of 4 mangoes?", "3 longgok 4 mangga?"), "a": N("12 ลูก", "12", "12 biji"), "wrong": [N("7 ลูก", "7", "7 biji"), N("16 ลูก", "16", "16 biji")]},

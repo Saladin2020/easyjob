@@ -40,16 +40,20 @@ export async function loadJobs(PIXI, base = "job/", id = "three_towns") {
     let dyn = null, fb = null, timer = null, layer = null;
     function clear() { root.removeChildren().forEach((c) => c.destroy({ children: true })); V.rows = []; dyn = fb = timer = layer = null; }
     function header(title, ic, right) {
+      // dim the game behind the panel and give the panel a solid body so HUD / street text never shows through
+      if (o.dim !== false) root.addChild(new PIXI.Graphics().rect(0, 0, W, H).fill({ color: 0x0d0806, alpha: 0.5 }));
       root.addChild(mkPanel(box));
+      root.addChild(new PIXI.Graphics().rect(box.x + 4, box.y + 4, box.w - 8, box.h - 8).fill({ color: 0x241811, alpha: 0.9 }));
       let x = box.x + 10;
       const ii = icon(ic); if (ii) { ii.position.set(x, box.y + 16); root.addChild(ii); x += 20; }
-      const rw = right ? 96 : 0;
+      const rw = right ? 130 : 0;
       root.addChild(mkText(title, { x, y: box.y + 8, fill: 0xffd27a, maxW: box.x + box.w - 12 - rw - x }));
       if (right) root.addChild(mkText(right, { x: box.x + box.w - 10, y: box.y + 9, size: 9, fill: 0xc8c0b0, align: "right", maxW: rw }));
     }
     /** Rows of options: icon + label, ▶ marks the selection, tap / click to choose. */
     function options(opts, y0, step = 21, x0 = box.x + 12, w = box.w - 24) {
       V.rows = opts.map((op, i) => {
+        const rowH = step;
         const c = new PIXI.Container();
         c.position.set(x0, y0 + i * step);
         const bg = new PIXI.Graphics();

@@ -467,7 +467,7 @@ var ShiftSession = class {
       t = sellerTask(id, cfg, this.stock, pickOne(pool, this.r), this.r);
     } else if (cfg.kind === "clinic") t = clinicTask(id, cfg, this.customer(), this.r);
     else if (cfg.kind === "teacher") {
-      const kids = this.doc.customers.filter((c) => c.look === "kid" || c.look === "student");
+      const kids = this.doc.customers.filter((c) => cfg.pupils ? cfg.pupils.includes(c.id) : c.look === "kid" || c.look === "student");
       t = kind === "lesson" ? lessonTask(id, cfg, this.r) : gradingTask(id, cfg, kids.length ? kids : this.doc.customers, this.r);
     } else if (cfg.kind === "hotel") t = hotelTask(id, cfg, this.customer(), this.r, kind);
     else if (cfg.kind === "fisher") {
@@ -662,6 +662,9 @@ function validateDoc(doc, known = {}) {
         if (!care.has(k.care)) err(`${p}.cfg.cases[${n}].care`, `unknown care ${k.care}`);
       });
     }
+    if (c.kind === "teacher") (c.pupils ?? []).forEach((id, n) => {
+      if (!cids.has(id)) err(`${p}.cfg.pupils[${n}]`, `unknown customer ${id}`);
+    });
     if (c.kind === "teacher") c.subjects.forEach((sub, n) => {
       if (sub.questions.length < 3) err(`${p}.cfg.subjects[${n}]`, "3+ questions");
       sub.questions.forEach((q, m) => {

@@ -47,12 +47,13 @@ export function jobIcon(kind: JobKind): RgbaImage {
     rect(img, 2, 11, 12, 1, hex("#8a6420"));
     rect(img, 7, 3, 2, 2, hex("#b08830"));
     setPx(img, 6, 7, hex("#fff4c0")); setPx(img, 6, 8, hex("#fff4c0"));
-  } else { // fisher: fish on a line over a small net
-    stroke(img, 8, 0, 8, 4, ramp("#e8e4d8"), 1);
-    blob(img, 8, 8, 6, 3, ramp("#5f8fb0"), (nx, ny) => 0.7 - ny * 0.5 - nx * 0.1);
-    for (let y = 5; y < 12; y++) { const k = Math.abs(y - 8); for (let x = 13; x < 16 - (3 - k) * 0 && x < 16; x++) if (k <= x - 12) setPx(img, x, y, hex("#4a7490")); }
-    setPx(img, 4, 7, hex("#101018")); for (let x = 5; x < 12; x++) setPx(img, x, 10, hex("#d8e8ee"));
-    for (let x = 1; x < 15; x += 2) for (let y = 12; y < 16; y++) setPx(img, x + (y % 2), y, hex("#8a6a48"));
+  } else { // fisher: a silver-blue fish leaping over two wave crests
+    for (let x = 0; x < 16; x++) { const y = 13 + Math.round(Math.sin(x * 0.8) * 1.2); setPx(img, x, y, hex("#3a7ab8")); setPx(img, x, y + 1, hex("#2a5a90")); if (x % 4 === 1) setPx(img, x, y - 1, hex("#d8eef8")); }
+    blob(img, 7, 7, 5.2, 3.2, ramp("#6a9cc0"), (nx, ny) => 0.72 - ny * 0.55 - nx * 0.1);
+    for (let x = 4; x < 11; x++) setPx(img, x, 9, hex("#e8f2f6"));
+    for (let k = 0; k < 4; k++) for (let y = 7 - k; y <= 7 + k; y++) setPx(img, 12 + k, y, pick(ramp("#4a7ca0"), 0.6 - k * 0.05, 12 + k, y));
+    for (let x = 6; x < 10; x++) setPx(img, x, 3 + (x > 7 ? 1 : 0), hex("#4a7ca0"));
+    setPx(img, 4, 6, hex("#101018")); setPx(img, 3, 6, hex("#f8f8f0"));
   }
   selOutline(img, 0.55);
   return img;

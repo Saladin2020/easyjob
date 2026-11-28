@@ -62,7 +62,7 @@
     "en": "Aisyah",
     "ms": "Aisyah"
    },
-   "look": "kid",
+   "look": "hijab",
    "halal": true
   },
   {
@@ -762,6 +762,10 @@
    "cfg": {
     "kind": "teacher",
     "sheets": 4,
+    "pupils": [
+     "adam",
+     "aisyah"
+    ],
     "subjects": [
      {
       "id": "math",

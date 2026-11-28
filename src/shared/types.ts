@@ -21,7 +21,7 @@ export interface ClinicCase { id: string; complaint: Name; clues: Name[]; dx: st
 export interface ClinicCfg { kind: "clinic"; dx: { id: string; name: Name }[]; care: { id: string; name: Name }[]; cases: ClinicCase[] }
 export interface Question { q: Name; a: Name; wrong: Name[] }
 export interface Subject { id: string; name: Name; questions: Question[] }
-export interface TeacherCfg { kind: "teacher"; subjects: Subject[]; /** answer sheets to grade per grading task */ sheets: number }
+export interface TeacherCfg { kind: "teacher"; subjects: Subject[]; /** answer sheets to grade per grading task */ sheets: number; /** Easy NPC ids of the pupils (default: customers who look like kids / students) */ pupils?: string[] }
 export interface HotelRequest { id: string; ask: Name; need: string }
 export interface HotelCfg { kind: "hotel"; rooms: string[]; amenities: { id: string; name: Name }[]; requests: HotelRequest[]; clean: { id: string; name: Name }[] }
 export interface FisherCfg { kind: "fisher"; trip: string; spots: { id: string; name: Name; kind: "sea" | "reef" | "deep"; hint: Name }[]; fish: { item: string; name: Name; price: number; where: Array<"sea" | "reef" | "deep">; weight: number; night?: boolean }[]; /** price lost per game hour since the catch */ stale: number }

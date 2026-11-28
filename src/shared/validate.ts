@@ -79,6 +79,7 @@ export function validateDoc(doc: JobDoc, known: Known = {}): Issue[] {
       if (c.dx.length < 3 || c.care.length < 3) err(`${p}.cfg`, "3+ diagnoses and care options");
       c.cases.forEach((k, n) => { if (!dx.has(k.dx)) err(`${p}.cfg.cases[${n}].dx`, `unknown dx ${k.dx}`); if (!care.has(k.care)) err(`${p}.cfg.cases[${n}].care`, `unknown care ${k.care}`); });
     }
+    if (c.kind === "teacher") (c.pupils ?? []).forEach((id, n) => { if (!cids.has(id)) err(`${p}.cfg.pupils[${n}]`, `unknown customer ${id}`); });
     if (c.kind === "teacher") c.subjects.forEach((sub, n) => { if (sub.questions.length < 3) err(`${p}.cfg.subjects[${n}]`, "3+ questions"); sub.questions.forEach((q, m) => { if (q.wrong.length < 2) err(`${p}.cfg.subjects[${n}].questions[${m}]`, "2+ wrong answers"); }); });
     if (c.kind === "hotel") {
       const am = new Set(c.amenities.map((a) => a.id));

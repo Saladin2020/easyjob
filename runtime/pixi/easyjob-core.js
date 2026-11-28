@@ -532,6 +532,11 @@ var ShiftSession = class {
     const xp = Math.round(scores.reduce((a, s) => a + s * w.xp, 0));
     const after = rankOf(j, xp0 + xp);
     const items = [];
+    for (const c of this.hold) {
+      const it = items.find((x) => x.item === c.item);
+      if (it) it.n++;
+      else items.push({ item: c.item, n: 1 });
+    }
     if (career) {
       career.xp[j.id] = xp0 + xp;
       career.shifts[j.id] = (career.shifts[j.id] ?? 0) + 1;

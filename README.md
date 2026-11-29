@@ -35,3 +35,19 @@ v.task(shift);                       // per frame: v.update(dt, { hold, press })
 ```
 
 Godot export is a known gap (same as Easy Activity). All art is original and made from code (CC0); code MIT.
+
+## Full characters on the task stage (M7)
+
+Task scenes show people as full Easy Sprite side-view characters (2×) on a small stage, next to the bust portrait in the dialog:
+customers, riders waiting at the stop, pupils (lessons and grading), patients, guests and buyers; the worker stands alone when no one
+is served (restocking, cleaning rooms, the fishing grounds, the net haul). Each `Customer` may name an Easy Sprite project in `sprite`
+(default `job_<look>`); workers use `job_w_<kind>`. `samples/people/*.json` are the Easy Sprite projects used by the demo
+(`easysprite compose … --view side --export --preset native`; 48 px frames, row 0 faces right, 1 left, 2 front).
+
+```js
+const figure = await jobs.figures((k) => `characters/${k}.png`, ["job_hijab", "job_w_fisher"]);
+const view = jobs.view({ parent, text, panel, figure });   // without `figure` the busts alone are drawn
+```
+
+`Task.who()` lists the people on stage (max 3). The job board sprite is 48×66 (about 1.6× a villager) so it reads on a street.
+The task header has two right-hand rows — `n/total` and the rank — so long rank names (Thai, English, Malay) are never cut.

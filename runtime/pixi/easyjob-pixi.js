@@ -50,8 +50,8 @@ export async function loadJobs(PIXI, base = "job/", id = "three_towns") {
       // right column: counter / time on the first row, the rank (can be long) on its own row with a wide box
       const rw = right ? (sub ? 176 : 130) : 0;
       root.addChild(mkText(title, { x, y: box.y + 8, fill: 0xffd27a, maxW: box.x + box.w - 12 - rw - x }));
-      if (right) root.addChild(mkText(right, { x: box.x + box.w - 10, y: box.y + (sub ? 4 : 9), size: 9, fill: 0xc8c0b0, align: "right", maxW: rw }));
-      if (sub) { const st = mkText(sub, { x: box.x + box.w - 10, y: box.y + 14, size: 9, fill: 0xe8d6a8, align: "right", maxW: rw }); st.__rank = true; root.addChild(st); }
+      if (right) root.addChild(mkText(right, { x: box.x + box.w - 10, y: box.y + (sub ? 3 : 9), size: 9, fill: 0xc8c0b0, align: "right", maxW: rw }));
+      if (sub) { const st = mkText(sub, { x: box.x + box.w - 10, y: box.y + 17, size: 9, fill: 0xe8d6a8, align: "right", maxW: rw }); st.__rank = true; root.addChild(st); }
     }
     /** Rows of options: icon + label, ▶ marks the selection, tap / click to choose. */
     function options(opts, y0, step = 21, x0 = box.x + 12, w = box.w - 24) {
@@ -91,6 +91,7 @@ export async function loadJobs(PIXI, base = "job/", id = "three_towns") {
         .rect(x + 1, y + h - 22, w - 2, 21).fill(0x3b2a1c).rect(x + 1, y + h - 22, w - 2, 2).fill(0x6a4c30);
       for (let k = 6; k < w - 2; k += 14) g.rect(x + k, y + h - 20, 1, 19).fill({ color: 0x2a1c12, alpha: 0.6 });
       root.addChild(g);
+      if (has(`icon_${kind}`)) { const ic = sprite(`icon_${kind}`, 0, 0); ic.position.set(x + 6, y + 6); ic.alpha = 0.55; root.addChild(ic); }
       const n = figs.length, gap = n === 1 ? 0 : n === 2 ? 30 : 26;
       figs.forEach((f, i) => {
         const cx = x + w / 2 + (i - (n - 1) / 2) * gap, feet = y + h - 9;
@@ -108,40 +109,43 @@ export async function loadJobs(PIXI, base = "job/", id = "three_towns") {
       const j = s.job, rk = core.rankOf(j, s.ctx.career?.xp[j.id] ?? 0);
       header(T(t.title), `icon_${j.kind}`, `${s.index + 1}/${s.total}`, T(rk.rank.name));
       timer = new PIXI.Graphics(); root.addChild(timer);
-      let y = box.y + 34;
+      let y = box.y + 42;
       const who = t.who ? t.who() : t.customer ? [t.customer] : [];
       if (t.mode === "drive") {
-        root.addChild(mkText(T(core.UI.hold), { x: box.x + 12, y, size: 9, fill: 0xf7ebd3, maxW: box.w - 24, maxLines: 2 }));
+        root.addChild(mkText(T(core.UI.hold), { x: box.x + 12, y, size: 9, fill: 0xf7ebd3, maxW: 290, maxLines: 2 }));
         layer = new PIXI.Container(); root.addChild(layer);
+        const ry = box.y + 144, rx0 = box.x + 30, rx1 = box.x + box.w - 44;
+        const bandTop = box.y + 62;
+        const msk = new PIXI.Graphics().rect(box.x + 8, bandTop, box.w - 16, 142).fill(0xffffff); layer.addChild(msk); layer.mask = msk;
         const road = new PIXI.Graphics(); layer.addChild(road);
-        const ry = box.y + 132, rx0 = box.x + 24, rx1 = box.x + box.w - 40;
-        road.rect(box.x + 8, ry - 56, box.w - 16, 56).fill({ color: WALL.driver, alpha: 0.55 }).rect(rx0 - 12, ry, rx1 - rx0 + 40, 16).fill(0x4a4a52).rect(rx0 - 12, ry + 7, rx1 - rx0 + 40, 1).fill({ color: 0xe8e0c8, alpha: 0.6 });
-        const z0 = rx0 + ((t.L - t.zone) / (t.L + 30)) * (rx1 - rx0), z1 = rx0 + ((t.L + t.zone) / (t.L + 30)) * (rx1 - rx0);
+        road.rect(box.x + 8, bandTop, box.w - 16, ry - bandTop).fill({ color: WALL.driver, alpha: 0.6 }).rect(box.x + 8, ry - 10, box.w - 16, 10).fill(0x5a4a3c)
+          .rect(box.x + 8, ry, box.w - 16, 16).fill(0x4a4a52).rect(box.x + 8, ry + 7, box.w - 16, 1).fill({ color: 0xe8e0c8, alpha: 0.6 });
+        const z0 = rx0 + ((t.L - t.zone) / (t.L + 30)) * (rx1 - rx0), z1 = rx0 + ((t.L + t.zone) / (t.L + 30)) * (rx1 - rx0), zc = (z0 + z1) / 2;
         road.rect(z0, ry - 2, z1 - z0, 20).fill({ color: 0x6cd470, alpha: 0.35 });
-        const sign = sprite("stop_sign", 0.5, 1); sign.scale.set(2); sign.position.set((z0 + z1) / 2 + 2, ry + 2); layer.addChild(sign);
+        // the riders wait on the kerb behind the lane (the van drives past in front of them), beside the stop sign
+        who.slice(0, 2).forEach((c, i) => { const f = fig(figKey(c), "left"); if (f) { f.scale.set(2); f.position.set(zc + 22 + i * 22, ry - 2 + 12); layer.addChild(f); } });
+        const sign = sprite("stop_sign", 0.5, 1); sign.scale.set(2); sign.position.set(zc - 10, ry - 2); layer.addChild(sign);
         const van = sprite("van", 0.5, 1); van.scale.set(3); layer.addChild(van);
-        // the riders wait beside the stop sign, in front of the van lane
-        who.forEach((c, i) => { const f = fig(figKey(c), "left"); if (f) { f.position.set((z0 + z1) / 2 + 16 + i * 15, ry + 22); layer.addChild(f); } });
         const sp = new PIXI.Graphics(); layer.addChild(sp);
-        dyn = () => { van.position.set(rx0 + (t.pos / (t.L + 30)) * (rx1 - rx0), ry + 12); sp.clear().rect(box.x + 12, ry + 30, 120, 6).fill(0x2e1a12).rect(box.x + 13, ry + 31, Math.round(118 * (t.v / 70)), 4).fill(t.v > 50 ? 0xf6c840 : 0x6cb455); };
+        dyn = () => { van.position.set(rx0 + (t.pos / (t.L + 30)) * (rx1 - rx0), ry + 14); sp.clear().rect(box.x + 12, ry + 24, 120, 6).fill(0x2e1a12).rect(box.x + 13, ry + 25, Math.round(118 * (t.v / 70)), 4).fill(t.v > 50 ? 0xf6c840 : 0x6cb455); };
         dyn();
       } else if (t.mode === "timing") {
         root.addChild(mkText(T(t.step.prompt), { x: box.x + 12, y, size: 9, maxW: box.w - 24, maxLines: 2 }));
         layer = new PIXI.Graphics(); root.addChild(layer);
-        const gx = box.x + 30, gw = box.w - 60, gy = box.y + 70;
+        const gx = box.x + 30, gw = box.w - 60, gy = box.y + 72;
         // sea strip, a code-drawn hull and the fisher standing on it
         const sea = new PIXI.Graphics();
-        sea.roundRect(box.x + 10, box.y + 150, box.w - 20, 42, 3).fill(WALL.fisher);
-        for (let k = 0; k < 9; k++) sea.rect(box.x + 24 + k * 46, box.y + 158 + (k % 2) * 9, 18, 2).fill({ color: 0x6fb4e0, alpha: 0.7 });
+        sea.roundRect(box.x + 10, box.y + 158, box.w - 20, 38, 3).fill(WALL.fisher);
+        for (let k = 0; k < 9; k++) sea.rect(box.x + 24 + k * 46, box.y + 166 + (k % 2) * 9, 18, 2).fill({ color: 0x6fb4e0, alpha: 0.7 });
         const bx = box.x + box.w / 2;
-        sea.poly([bx - 52, box.y + 160, bx + 52, box.y + 160, bx + 40, box.y + 178, bx - 40, box.y + 178]).fill(0x8a5a34).rect(bx - 52, box.y + 160, 104, 3).fill(0xc89a62).rect(bx - 40, box.y + 172, 80, 2).fill(0x5e3a22);
+        sea.poly([bx - 52, box.y + 168, bx + 52, box.y + 168, bx + 40, box.y + 186, bx - 40, box.y + 186]).fill(0x8a5a34).rect(bx - 52, box.y + 168, 104, 3).fill(0xc89a62).rect(bx - 40, box.y + 180, 80, 2).fill(0x5e3a22);
         root.addChild(sea);
-        const f = fig("job_w_fisher"); if (f) { f.scale.set(2); f.position.set(bx - 6, box.y + 160 + 12); root.addChild(f); }
+        const f = fig("job_w_fisher"); if (f) { f.scale.set(2); f.position.set(bx - 6, box.y + 168 + 12); root.addChild(f); }
         dyn = () => layer.clear().rect(gx, gy, gw, 14).fill(0x2e1a12).rect(gx + gw * t.zone[0], gy + 1, gw * (t.zone[1] - t.zone[0]), 12).fill(0x6cd470).rect(gx + gw * t.x - 1, gy - 4, 3, 22).fill(0xffffff);
         dyn();
       } else {
         const step = t.step;
-        const hasStage = o.figure && stage(who, j.kind, box.x + 6, y, 84, 100);
+        const hasStage = o.figure && stage(who, j.kind, box.x + 6, y, 84, 98);
         const left = hasStage ? 96 : 0;
         const hasBust = t.customer && t.mode === "choice";
         if (hasBust) { const b = sprite(`bust_${t.customer.look}`, 0, 0); b.scale.set(2); b.position.set(box.x + 10 + left, y); root.addChild(b); }
@@ -149,7 +153,7 @@ export async function loadJobs(PIXI, base = "job/", id = "three_towns") {
         const pr = mkText(T(step.prompt), { x: px, y, size: 9, maxW: box.x + box.w - 12 - px, maxLines: 3 });
         root.addChild(pr);
         if (step.icon && has(step.icon)) { const si = sprite(step.icon, 1, 0); si.position.set(box.x + box.w - 10, y + 30); root.addChild(si); }
-        const oy = Math.max(box.y + 92, y + 2 + (pr.lines ?? 3) * (pr.lineStep?.() ?? 12) + 6);
+        const oy = Math.max(box.y + 98, y + 2 + (pr.lines ?? 3) * (pr.lineStep?.() ?? 12) + 6);
         V.sel = Math.min(V.sel, step.options.length - 1);
         options(step.options, oy, Math.min(21, Math.floor((box.y + box.h - 22 - oy) / Math.max(1, step.options.length))), box.x + 12 + left, box.w - 24 - left);
       }
@@ -160,7 +164,7 @@ export async function loadJobs(PIXI, base = "job/", id = "three_towns") {
       const t = V.session?.current;
       if (!timer || !t) return;
       const k = t.mode === "drive" ? Math.max(0, 1 - t.t / 30) : Math.max(0, t.left / t.limit);
-      timer.clear().rect(box.x + 10, box.y + 27, box.w - 20, 3).fill(0x2e1a12).rect(box.x + 10, box.y + 27, Math.round((box.w - 20) * k), 3).fill(k < 0.3 ? 0xff7070 : 0xffd27a);
+      timer.clear().rect(box.x + 10, box.y + 33, box.w - 20, 3).fill(0x2e1a12).rect(box.x + 10, box.y + 33, Math.round((box.w - 20) * k), 3).fill(k < 0.3 ? 0xff7070 : 0xffd27a);
     }
     V.task = (session) => { V.mode = "task"; V.session = session; V.spec = null; V.key = ""; V.sel = 0; session.next(); V.refresh(); };
     V.refresh = () => {

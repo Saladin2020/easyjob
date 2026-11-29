@@ -59,22 +59,45 @@ export function jobIcon(kind: JobKind): RgbaImage {
   return img;
 }
 
-// ---------------------------------------------------------------- job board (32×44): two posts, plank board, roof, pinned notice + icon
+// ---------------------------------------------------------------- job board (48×66, ~1.6× a villager): roofed notice board on two posts
+// Roof in the job colour with a pennant, wooden frame, a cream notice with the job icon drawn 2× (readable from a street away),
+// an accent name plate, a lantern and a crate at the foot. Light from the top-left.
 export function jobBoard(kind: JobKind, accent: string): RgbaImage {
-  const img = createImage(32, 44);
-  const wood = ramp("#8a5a34"), dark = ramp("#5e3a22");
-  box(img, 4, 18, 3, 26, dark, 0.55, 0.25); box(img, 25, 18, 3, 26, dark, 0.55, 0.25);
-  box(img, 1, 8, 30, 22, wood, 0.6, 0.3);
-  for (let y = 12; y < 30; y += 5) for (let x = 1; x < 31; x++) setPx(img, x, y, mix(wood[1]!, wood[2]!, hash(x, y, 1)));
-  // roof
-  for (let y = 2; y < 9; y++) { const inset = Math.max(0, 8 - y) ; for (let x = inset - 2; x < 34 - inset; x++) if (x >= 0 && x < 32) setPx(img, x, y, pick(ramp(accent), 0.7 - (y - 2) * 0.05 - (x % 6 === 0 ? 0.15 : 0), x, y)); }
-  // notice paper + icon
-  box(img, 6, 11, 20, 17, ramp("#f2ead2"), 0.7);
-  for (let x = 17; x < 24; x++) { setPx(img, x, 15, hex("#9a8e78")); setPx(img, x, 18, hex("#9a8e78")); setPx(img, x, 21, hex("#9a8e78")); }
-  stamp(img, jobIcon(kind), 7, 12);
-  rect(img, 15, 11, 2, 2, hex("#d84a3a"));
-  for (let x = 8; x < 24; x++) setPx(img, x, 25, mix(hex(accent), hex("#f2ead2"), 0.2));
-  selOutline(img, 0.5, true);
+  const W = 48, H = 66;
+  const img = createImage(W, H);
+  const wood = ramp("#8a5a34"), dark = ramp("#5e3a22"), roof = ramp(accent);
+  // posts + stone feet
+  box(img, 5, 38, 4, 26, dark, 0.55, 0.25); box(img, 39, 38, 4, 26, dark, 0.55, 0.25);
+  box(img, 3, 62, 8, 4, ramp("#8a8680"), 0.6, 0.3); box(img, 37, 62, 8, 4, ramp("#8a8680"), 0.6, 0.3);
+  // frame + planks
+  box(img, 1, 10, 46, 45, wood, 0.6, 0.3);
+  for (let y = 14; y < 54; y += 6) for (let x = 1; x < 47; x++) setPx(img, x, y, mix(wood[1]!, wood[2]!, hash(x, y, 1)));
+  rect(img, 1, 10, 46, 1, hex("#c89a62")); rect(img, 1, 54, 46, 1, hex("#4a2e1a"));
+  // hipped roof with shingle rows and a bright ridge
+  for (let y = 2; y < 11; y++) {
+    const inset = Math.max(0, 9 - y) * 1;
+    for (let x = inset - 3; x < W - inset + 3; x++) {
+      if (x < 0 || x >= W) continue;
+      const row = (y % 3 === 0 ? -0.14 : 0) - (x % 8 === ((y >> 1) % 2) * 4 ? 0.1 : 0);
+      setPx(img, x, y, pick(roof, 0.74 - (y - 2) * 0.045 + row, x, y));
+    }
+  }
+  rect(img, 6, 2, 36, 1, mix(roof[3] ?? roof[roof.length - 1]!, hex("#ffffff"), 0.35));
+  rect(img, 0, 10, W, 1, hex("#3a2418"));
+  // pennant on the ridge
+  rect(img, 40, 0, 1, 3, hex("#4a3424"));
+  // notice paper + the job icon at 2×
+  box(img, 5, 14, 38, 38, ramp("#f2ead2"), 0.72);
+  for (let x = 5; x < 43; x++) { setPx(img, x, 14, hex("#cdbf9a")); setPx(img, x, 51, hex("#b8a880")); }
+  for (let y = 14; y < 52; y++) { setPx(img, 5, y, hex("#d8cca8")); setPx(img, 42, y, hex("#b8a880")); }
+  stamp(img, jobIcon(kind), 8, 17, 2);
+  rect(img, 22, 14, 3, 3, hex("#d84a3a")); setPx(img, 22, 14, hex("#f08a7a"));
+  // name plate (accent band + three rivets) and a lantern on the left post
+  box(img, 8, 56, 32, 6, ramp(accent), 0.7);
+  for (const x of [11, 24, 37]) setPx(img, x, 59, hex("#f6e8b8"));
+  stroke(img, 3, 38, 3, 44, ramp("#3a2a20"), 1);
+  blob(img, 3, 47, 2.6, 3.2, ramp("#ffe08a"), (nx, ny) => 0.95 - nx * 0.2 - ny * 0.25);
+  selOutline(img, 0.62, true);
   return img;
 }
 

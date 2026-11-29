@@ -1,0 +1,18 @@
+{
+  "id": "job_uncle",
+  "name": "Job Uncle",
+  "updatedAt": "2026-11-29T01:41:16.195Z",
+  "selections": {
+    "body": "side_body_stocky_tan",
+    "pants": "side_pants_sarong",
+    "shoes": "side_shoes_sandals",
+    "shirt": "side_shirt_tshirt",
+    "face": "side_face_mustache",
+    "hair_front": "side_hair_crop_front",
+    "hair_back": "side_hair_crop_back"
+  },
+  "colors": {
+    "shirt": "#4a6ab0"
+  },
+  "view": "side"
+}

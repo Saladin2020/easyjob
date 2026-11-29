@@ -1,0 +1,17 @@
+{
+  "id": "job_kopiah",
+  "name": "Job Kopiah",
+  "updatedAt": "2026-11-29T01:41:14.341Z",
+  "selections": {
+    "body": "side_body_tan",
+    "pants": "side_pants_kain_pelekat",
+    "shoes": "side_shoes_sandals",
+    "shirt": "side_shirt_baju_melayu",
+    "face": "side_face_mustache",
+    "accessory": "side_acc_kopiah"
+  },
+  "colors": {
+    "shirt": "#4a7a5a"
+  },
+  "view": "side"
+}

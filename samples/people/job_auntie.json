@@ -1,0 +1,19 @@
+{
+  "id": "job_auntie",
+  "name": "Job Auntie",
+  "updatedAt": "2026-11-29T01:41:15.742Z",
+  "selections": {
+    "body": "side_body_tan",
+    "pants": "side_pants_skirt",
+    "shoes": "side_shoes_sandals",
+    "shirt": "side_shirt_dress",
+    "face": "side_face_lashes",
+    "accessory": "side_acc_basket",
+    "hair_front": "side_hair_bun_front",
+    "hair_back": "side_hair_bun_back"
+  },
+  "colors": {
+    "shirt": "#c8505a"
+  },
+  "view": "side"
+}

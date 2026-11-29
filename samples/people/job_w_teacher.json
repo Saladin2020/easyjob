@@ -1,0 +1,18 @@
+{
+  "id": "job_w_teacher",
+  "name": "Job W Teacher",
+  "updatedAt": "2026-11-29T01:41:18.956Z",
+  "selections": {
+    "body": "side_body_light",
+    "pants": "side_pants_skirt",
+    "shoes": "side_shoes_dark",
+    "shirt": "side_shirt_cardigan",
+    "face": "side_face_glasses",
+    "hair_front": "side_hair_bob_front",
+    "hair_back": "side_hair_bob_back"
+  },
+  "colors": {
+    "shirt": "#4a7a5a"
+  },
+  "view": "side"
+}

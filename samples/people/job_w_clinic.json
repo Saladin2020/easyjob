@@ -1,0 +1,18 @@
+{
+  "id": "job_w_clinic",
+  "name": "Job W Clinic",
+  "updatedAt": "2026-11-29T01:41:19.495Z",
+  "selections": {
+    "body": "side_body_tan",
+    "pants": "side_pants_brown",
+    "shoes": "side_shoes_sneakers",
+    "shirt": "side_shirt_tshirt",
+    "face": "side_face_smile",
+    "hair_front": "side_hair_hijab_front"
+  },
+  "colors": {
+    "shirt": "#f0f0ec",
+    "hair_front": "#3a8ac0"
+  },
+  "view": "side"
+}

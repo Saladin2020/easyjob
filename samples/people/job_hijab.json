@@ -1,0 +1,18 @@
+{
+  "id": "job_hijab",
+  "name": "Job Hijab",
+  "updatedAt": "2026-11-29T01:41:13.804Z",
+  "selections": {
+    "body": "side_body_tan",
+    "pants": "side_pants_skirt",
+    "shoes": "side_shoes_sandals",
+    "shirt": "side_shirt_baju_kurung",
+    "face": "side_face_smile",
+    "hair_front": "side_hair_hijab_front"
+  },
+  "colors": {
+    "shirt": "#3a8a8a",
+    "hair_front": "#e9e1cf"
+  },
+  "view": "side"
+}

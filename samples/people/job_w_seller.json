@@ -1,0 +1,18 @@
+{
+  "id": "job_w_seller",
+  "name": "Job W Seller",
+  "updatedAt": "2026-11-29T01:41:17.656Z",
+  "selections": {
+    "body": "side_body_tan",
+    "pants": "side_pants_skirt",
+    "shoes": "side_shoes_sandals",
+    "shirt": "side_shirt_apron",
+    "face": "side_face_smile",
+    "hair_front": "side_hair_hijab_front"
+  },
+  "colors": {
+    "hair_front": "#d8c8b0",
+    "shirt": "#e8e0d0"
+  },
+  "view": "side"
+}

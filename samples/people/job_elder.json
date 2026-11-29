@@ -1,0 +1,17 @@
+{
+  "id": "job_elder",
+  "name": "Job Elder",
+  "updatedAt": "2026-11-29T01:41:14.833Z",
+  "selections": {
+    "body": "side_body_elder_light",
+    "pants": "side_pants_brown",
+    "shoes": "side_shoes_dark",
+    "shirt": "side_shirt_cardigan",
+    "face": "side_face_elder",
+    "accessory": "side_acc_cane",
+    "hair_front": "side_hair_balding_front",
+    "hair_back": "side_hair_balding_back"
+  },
+  "colors": {},
+  "view": "side"
+}

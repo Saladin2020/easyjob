@@ -1,0 +1,17 @@
+{
+  "id": "job_student",
+  "name": "Job Student",
+  "updatedAt": "2026-11-29T01:41:16.642Z",
+  "selections": {
+    "body": "side_body_light",
+    "pants": "side_pants_brown",
+    "shoes": "side_shoes_sneakers",
+    "shirt": "side_shirt_blazer",
+    "face": "side_face_neutral",
+    "accessory": "side_acc_backpack",
+    "hair_front": "side_hair_bob_front",
+    "hair_back": "side_hair_bob_back"
+  },
+  "colors": {},
+  "view": "side"
+}

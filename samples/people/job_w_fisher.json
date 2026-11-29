@@ -1,0 +1,17 @@
+{
+  "id": "job_w_fisher",
+  "name": "Job W Fisher",
+  "updatedAt": "2026-11-29T01:41:18.544Z",
+  "selections": {
+    "body": "side_body_stocky_tan",
+    "pants": "side_pants_fisherman",
+    "shoes": "side_shoes_sandals",
+    "shirt": "side_shirt_tank",
+    "face": "side_face_mustache",
+    "accessory": "side_acc_fishing",
+    "hair_front": "side_hair_crop_front",
+    "hair_back": "side_hair_crop_back"
+  },
+  "colors": {},
+  "view": "side"
+}

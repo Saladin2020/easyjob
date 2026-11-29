@@ -1,0 +1,18 @@
+{
+  "id": "job_w_hotel",
+  "name": "Job W Hotel",
+  "updatedAt": "2026-11-29T01:41:18.115Z",
+  "selections": {
+    "body": "side_body_light",
+    "pants": "side_pants_brown",
+    "shoes": "side_shoes_dark",
+    "shirt": "side_shirt_blazer",
+    "face": "side_face_smile",
+    "hair_front": "side_hair_bun_front",
+    "hair_back": "side_hair_bun_back"
+  },
+  "colors": {
+    "shirt": "#a8782a"
+  },
+  "view": "side"
+}

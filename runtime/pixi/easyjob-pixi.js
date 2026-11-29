@@ -1,7 +1,8 @@
 // Easy Job · PixiJS v8 runtime. MIT. Sprites are CC0 code-made pixel art from the Easy Job atlas.
 //   const jobs = await loadJobs(PIXI, "job/", "three_towns");
 //   jobs.board(jobId) → street sprite (anchor bottom-centre) · jobs.shift(jobId, ctx) → core.ShiftSession
-//   const v = jobs.view({ parent, W, H, text, panel, locale, iconFor }) → v.task(session) / v.card(spec) / v.update(dt, input) / v.key(k) / v.destroy()
+//   const figure = await jobs.figures((k) => `characters/${k}.png`, ["job_hijab", "job_w_fisher", …]) → pass as view({ figure }) for full side-view characters
+//   const v = jobs.view({ parent, W, H, text, panel, locale, iconFor, figure }) → v.task(session) / v.card(spec) / v.update(dt, input) / v.key(k) / v.destroy()
 //   `text(str, {x, y, size, fill, maxW, maxLines, align})` and `panel({x, y, w, h})` are optional (Easy Font / Easy UI); fallbacks use PIXI.Text / Graphics.
 import * as core from "./easyjob-core.js";
 export * from "./easyjob-core.js";
@@ -39,16 +40,18 @@ export async function loadJobs(PIXI, base = "job/", id = "three_towns") {
     const V = { root, sel: 0, mode: null, rows: [], key: "", session: null, spec: null, picked: null };
     let dyn = null, fb = null, timer = null, layer = null;
     function clear() { root.removeChildren().forEach((c) => c.destroy({ children: true })); V.rows = []; dyn = fb = timer = layer = null; }
-    function header(title, ic, right) {
+    function header(title, ic, right, sub) {
       // dim the game behind the panel and give the panel a solid body so HUD / street text never shows through
       if (o.dim !== false) root.addChild(new PIXI.Graphics().rect(0, 0, W, H).fill({ color: 0x0d0806, alpha: 0.5 }));
       root.addChild(mkPanel(box));
       root.addChild(new PIXI.Graphics().rect(box.x + 4, box.y + 4, box.w - 8, box.h - 8).fill({ color: 0x241811, alpha: 0.9 }));
       let x = box.x + 10;
       const ii = icon(ic); if (ii) { ii.position.set(x, box.y + 16); root.addChild(ii); x += 20; }
-      const rw = right ? 130 : 0;
+      // right column: counter / time on the first row, the rank (can be long) on its own row with a wide box
+      const rw = right ? (sub ? 176 : 130) : 0;
       root.addChild(mkText(title, { x, y: box.y + 8, fill: 0xffd27a, maxW: box.x + box.w - 12 - rw - x }));
-      if (right) root.addChild(mkText(right, { x: box.x + box.w - 10, y: box.y + 9, size: 9, fill: 0xc8c0b0, align: "right", maxW: rw }));
+      if (right) root.addChild(mkText(right, { x: box.x + box.w - 10, y: box.y + (sub ? 4 : 9), size: 9, fill: 0xc8c0b0, align: "right", maxW: rw }));
+      if (sub) { const st = mkText(sub, { x: box.x + box.w - 10, y: box.y + 14, size: 9, fill: 0xe8d6a8, align: "right", maxW: rw }); st.__rank = true; root.addChild(st); }
     }
     /** Rows of options: icon + label, ▶ marks the selection, tap / click to choose. */
     function options(opts, y0, step = 21, x0 = box.x + 12, w = box.w - 24) {
@@ -74,46 +77,81 @@ export async function loadJobs(PIXI, base = "job/", id = "three_towns") {
     function paintSel() { V.rows.forEach((r, i) => r.bgDraw(i === V.sel)); }
     function footer(s, color = 0xc8c0b0) { fb = mkText(s, { x: box.x + 12, y: box.y + box.h - 18, size: 9, fill: color, maxW: box.w - 24 }); root.addChild(fb); }
 
+    // ---- full Easy Sprite characters: o.figure(key, dir) → Sprite (48 px frame, anchor 0.5 / 1) or null (busts only)
+    const WALL = { driver: 0x3a2622, seller: 0x1f3a2c, clinic: 0x1e3446, teacher: 0x1f3a2f, hotel: 0x3a301a, fisher: 0x1c3550 };
+    const figKey = (c) => c.sprite ?? `job_${c.look}`;
+    const fig = (key, dir = "right") => o.figure?.(key, dir) ?? null;
+    /** A small stage: tinted wall, wooden floor, the people on it at 2×. Returns true when any figure was drawn. */
+    function stage(who, kind, x, y, w, h) {
+      const keys = who.length ? who.map(figKey) : [`job_w_${kind}`];
+      const figs = keys.map((k) => fig(k)).filter(Boolean);
+      if (!figs.length) return false;
+      const g = new PIXI.Graphics();
+      g.roundRect(x, y, w, h, 3).fill({ color: WALL[kind] ?? 0x2a1c16, alpha: 0.95 }).roundRect(x, y, w, h, 3).stroke({ width: 1, color: 0x6a4c30 })
+        .rect(x + 1, y + h - 22, w - 2, 21).fill(0x3b2a1c).rect(x + 1, y + h - 22, w - 2, 2).fill(0x6a4c30);
+      for (let k = 6; k < w - 2; k += 14) g.rect(x + k, y + h - 20, 1, 19).fill({ color: 0x2a1c12, alpha: 0.6 });
+      root.addChild(g);
+      const n = figs.length, gap = n === 1 ? 0 : n === 2 ? 30 : 26;
+      figs.forEach((f, i) => {
+        const cx = x + w / 2 + (i - (n - 1) / 2) * gap, feet = y + h - 9;
+        root.addChild(new PIXI.Graphics().ellipse(cx, feet + 1, 15, 3).fill({ color: 0x120a06, alpha: 0.45 }));
+        f.scale.set(2); f.position.set(cx, feet + 12); root.addChild(f);
+      });
+      return true;
+    }
+
     /** Render the session's current task. */
     function drawTask() {
       const s = V.session, t = s.current;
       clear();
       if (!t) return;
       const j = s.job, rk = core.rankOf(j, s.ctx.career?.xp[j.id] ?? 0);
-      header(T(t.title), `icon_${j.kind}`, `${s.index + 1}/${s.total} · ${T(rk.rank.name)}`);
+      header(T(t.title), `icon_${j.kind}`, `${s.index + 1}/${s.total}`, T(rk.rank.name));
       timer = new PIXI.Graphics(); root.addChild(timer);
-      let y = box.y + 32;
-      const hasBust = t.customer && t.mode === "choice";
-      if (hasBust) { const b = sprite(`bust_${t.customer.look}`, 0, 0); b.scale.set(2); b.position.set(box.x + 10, y); root.addChild(b); }
-      const px = box.x + (hasBust ? 64 : 12);
+      let y = box.y + 34;
+      const who = t.who ? t.who() : t.customer ? [t.customer] : [];
       if (t.mode === "drive") {
         root.addChild(mkText(T(core.UI.hold), { x: box.x + 12, y, size: 9, fill: 0xf7ebd3, maxW: box.w - 24, maxLines: 2 }));
         layer = new PIXI.Container(); root.addChild(layer);
         const road = new PIXI.Graphics(); layer.addChild(road);
-        const ry = box.y + 112, rx0 = box.x + 20, rx1 = box.x + box.w - 30;
-        road.rect(rx0 - 8, ry, rx1 - rx0 + 24, 14).fill(0x4a4a52).rect(rx0 - 8, ry + 6, rx1 - rx0 + 24, 1).fill({ color: 0xe8e0c8, alpha: 0.6 });
+        const ry = box.y + 132, rx0 = box.x + 24, rx1 = box.x + box.w - 40;
+        road.rect(box.x + 8, ry - 56, box.w - 16, 56).fill({ color: WALL.driver, alpha: 0.55 }).rect(rx0 - 12, ry, rx1 - rx0 + 40, 16).fill(0x4a4a52).rect(rx0 - 12, ry + 7, rx1 - rx0 + 40, 1).fill({ color: 0xe8e0c8, alpha: 0.6 });
         const z0 = rx0 + ((t.L - t.zone) / (t.L + 30)) * (rx1 - rx0), z1 = rx0 + ((t.L + t.zone) / (t.L + 30)) * (rx1 - rx0);
-        road.rect(z0, ry - 2, z1 - z0, 18).fill({ color: 0x6cd470, alpha: 0.35 });
-        const sign = sprite("stop_sign", 0.5, 1); sign.position.set((z0 + z1) / 2, ry); layer.addChild(sign);
-        const van = sprite("van", 0.5, 1); van.scale.set(2); layer.addChild(van);
+        road.rect(z0, ry - 2, z1 - z0, 20).fill({ color: 0x6cd470, alpha: 0.35 });
+        const sign = sprite("stop_sign", 0.5, 1); sign.scale.set(2); sign.position.set((z0 + z1) / 2 + 2, ry + 2); layer.addChild(sign);
+        const van = sprite("van", 0.5, 1); van.scale.set(3); layer.addChild(van);
+        // the riders wait beside the stop sign, in front of the van lane
+        who.forEach((c, i) => { const f = fig(figKey(c), "left"); if (f) { f.position.set((z0 + z1) / 2 + 16 + i * 15, ry + 22); layer.addChild(f); } });
         const sp = new PIXI.Graphics(); layer.addChild(sp);
         dyn = () => { van.position.set(rx0 + (t.pos / (t.L + 30)) * (rx1 - rx0), ry + 12); sp.clear().rect(box.x + 12, ry + 30, 120, 6).fill(0x2e1a12).rect(box.x + 13, ry + 31, Math.round(118 * (t.v / 70)), 4).fill(t.v > 50 ? 0xf6c840 : 0x6cb455); };
         dyn();
       } else if (t.mode === "timing") {
         root.addChild(mkText(T(t.step.prompt), { x: box.x + 12, y, size: 9, maxW: box.w - 24, maxLines: 2 }));
         layer = new PIXI.Graphics(); root.addChild(layer);
-        const gx = box.x + 30, gw = box.w - 60, gy = box.y + 100;
-        const boat = sprite("spot_sea", 0, 0); boat.scale.set(2); boat.position.set(box.x + box.w / 2 - 14, box.y + 130); root.addChild(boat);
+        const gx = box.x + 30, gw = box.w - 60, gy = box.y + 70;
+        // sea strip, a code-drawn hull and the fisher standing on it
+        const sea = new PIXI.Graphics();
+        sea.roundRect(box.x + 10, box.y + 150, box.w - 20, 42, 3).fill(WALL.fisher);
+        for (let k = 0; k < 9; k++) sea.rect(box.x + 24 + k * 46, box.y + 158 + (k % 2) * 9, 18, 2).fill({ color: 0x6fb4e0, alpha: 0.7 });
+        const bx = box.x + box.w / 2;
+        sea.poly([bx - 52, box.y + 160, bx + 52, box.y + 160, bx + 40, box.y + 178, bx - 40, box.y + 178]).fill(0x8a5a34).rect(bx - 52, box.y + 160, 104, 3).fill(0xc89a62).rect(bx - 40, box.y + 172, 80, 2).fill(0x5e3a22);
+        root.addChild(sea);
+        const f = fig("job_w_fisher"); if (f) { f.scale.set(2); f.position.set(bx - 6, box.y + 160 + 12); root.addChild(f); }
         dyn = () => layer.clear().rect(gx, gy, gw, 14).fill(0x2e1a12).rect(gx + gw * t.zone[0], gy + 1, gw * (t.zone[1] - t.zone[0]), 12).fill(0x6cd470).rect(gx + gw * t.x - 1, gy - 4, 3, 22).fill(0xffffff);
         dyn();
       } else {
         const step = t.step;
+        const hasStage = o.figure && stage(who, j.kind, box.x + 6, y, 84, 100);
+        const left = hasStage ? 96 : 0;
+        const hasBust = t.customer && t.mode === "choice";
+        if (hasBust) { const b = sprite(`bust_${t.customer.look}`, 0, 0); b.scale.set(2); b.position.set(box.x + 10 + left, y); root.addChild(b); }
+        const px = box.x + (hasBust ? 64 : 12) + left;
         const pr = mkText(T(step.prompt), { x: px, y, size: 9, maxW: box.x + box.w - 12 - px, maxLines: 3 });
         root.addChild(pr);
         if (step.icon && has(step.icon)) { const si = sprite(step.icon, 1, 0); si.position.set(box.x + box.w - 10, y + 30); root.addChild(si); }
-        const oy = Math.max(box.y + 92, y + 4 + (pr.lines ?? 3) * (pr.lineStep?.() ?? 12) + 6);
+        const oy = Math.max(box.y + 92, y + 2 + (pr.lines ?? 3) * (pr.lineStep?.() ?? 12) + 6);
         V.sel = Math.min(V.sel, step.options.length - 1);
-        options(step.options, oy, Math.min(21, Math.floor((box.y + box.h - 22 - oy) / Math.max(1, step.options.length))));
+        options(step.options, oy, Math.min(21, Math.floor((box.y + box.h - 22 - oy) / Math.max(1, step.options.length))), box.x + 12 + left, box.w - 24 - left);
       }
       if (t.last) footer(T(t.last.msg), t.last.ok ? 0xb8f0a0 : 0xffb090);
       else footer(t.mode === "choice" ? (L === "th" ? "↑↓ เลือก · E ตกลง · Esc เลิกกะ" : L === "ms" ? "↑↓ pilih · E OK · Esc tamat syif" : "↑↓ select · E OK · Esc end shift") : "Esc", 0xc8c0b0);
@@ -122,7 +160,7 @@ export async function loadJobs(PIXI, base = "job/", id = "three_towns") {
       const t = V.session?.current;
       if (!timer || !t) return;
       const k = t.mode === "drive" ? Math.max(0, 1 - t.t / 30) : Math.max(0, t.left / t.limit);
-      timer.clear().rect(box.x + 10, box.y + 26, box.w - 20, 3).fill(0x2e1a12).rect(box.x + 10, box.y + 26, Math.round((box.w - 20) * k), 3).fill(k < 0.3 ? 0xff7070 : 0xffd27a);
+      timer.clear().rect(box.x + 10, box.y + 27, box.w - 20, 3).fill(0x2e1a12).rect(box.x + 10, box.y + 27, Math.round((box.w - 20) * k), 3).fill(k < 0.3 ? 0xff7070 : 0xffd27a);
     }
     V.task = (session) => { V.mode = "task"; V.session = session; V.spec = null; V.key = ""; V.sel = 0; session.next(); V.refresh(); };
     V.refresh = () => {
@@ -180,5 +218,17 @@ export async function loadJobs(PIXI, base = "job/", id = "three_towns") {
     return V;
   }
 
-  return { doc, core, atlas, tex, sprite, has, job, board, shift, view };
+  /** Easy Sprite side-view sheets (48 px frames; row 0 faces right, 1 left, 2 front): figures(urlFor, keys) → (key, dir) => Sprite | null */
+  async function figures(urlFor, keys) {
+    const tex = {};
+    await Promise.all([...new Set(keys)].map(async (k) => { try { const t = await PIXI.Assets.load(urlFor(k)); t.source.scaleMode = "nearest"; tex[k] = t; } catch { /* missing sheet: busts only */ } }));
+    const row = { right: 0, left: 1, front: 2 };
+    return (key, dir = "right") => {
+      const t = tex[key]; if (!t) return null;
+      const s = new PIXI.Sprite(new PIXI.Texture({ source: t.source, frame: new PIXI.Rectangle(0, (row[dir] ?? 0) * 48, 48, 48) }));
+      s.anchor.set(0.5, 1); return s;
+    };
+  }
+
+  return { doc, core, atlas, tex, sprite, has, job, board, shift, view, figures };
 }

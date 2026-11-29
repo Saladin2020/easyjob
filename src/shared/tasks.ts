@@ -29,7 +29,17 @@ export class Task {
   log: string[] = [];
   /** extra result data (money from sales, catch, fares) */
   gain = { sales: 0, items: [] as { item: string; n: number }[] };
+  /** pupils / riders when no single customer is served (lesson, grading) */
+  group?: Customer[];
+  /** show only group[stage % n] (grading: the pupil whose sheet it is) */
+  byStage = false;
   constructor(public id: string, public title: Name, public steps: Step[], public customer?: Customer, public limit = 18) { this.left = limit; }
+  /** The people on stage for this task (full characters in the view); empty = the worker alone. */
+  who(): Customer[] {
+    if (this.customer) return [this.customer];
+    const g = this.group ?? [];
+    return this.byStage && g.length ? [g[Math.min(this.stage, this.steps.length - 1) % g.length]!] : g.slice(0, 3);
+  }
   get step(): Step | undefined { return this.steps[this.stage]; }
   get score(): number { return this.scores.length ? this.scores.reduce((a, b) => a + b, 0) / Math.max(this.steps.length, this.scores.length) : 0; }
   choose(i: number): Outcome | null {
@@ -55,6 +65,7 @@ export class Task {
 // ---------------------------------------------------------------- driver: drive to the stop marker, stop inside it, give change
 export class DriveTask extends Task {
   pos = 0; v = 0; L = 200; zone = 9; t = 0; stopped = false; plan: number;
+  override who(): Customer[] { return this.riders.slice(0, 3); }
   constructor(id: string, cfg: DriverCfg, from: Name, to: Name, public riders: Customer[], r: Rng) {
     const fare = cfg.fare * riders.length;
     const note = [20, 50, 100].find((n) => n > fare) ?? 100;
@@ -174,13 +185,15 @@ export function clinicTask(id: string, cfg: ClinicCfg, c: Customer, r: Rng): Tas
   ], c, 20);
 }
 
-export function lessonTask(id: string, cfg: TeacherCfg, r: Rng): Task {
+export function lessonTask(id: string, cfg: TeacherCfg, r: Rng, kids: Customer[] = []): Task {
   const sub = pickOne(cfg.subjects, r);
   const qs = shuffle(sub.questions, r).slice(0, 3);
-  return new Task(id, N(`สอน${sub.name.th}`, `Teach ${sub.name.en}`, `Ajar ${sub.name.ms ?? sub.name.en}`), qs.map((q) => {
+  const t = new Task(id, N(`สอน${sub.name.th}`, `Teach ${sub.name.en}`, `Ajar ${sub.name.ms ?? sub.name.en}`), qs.map((q) => {
     const m = mixIn(q.a, q.wrong.slice(0, 2), r);
     return { prompt: q.q, options: m.options, score: (i: number) => (i === m.at ? 1 : 0), icon: `subject_${sub.id}` };
   }), undefined, 18);
+  t.group = kids;
+  return t;
 }
 export function gradingTask(id: string, cfg: TeacherCfg, kids: Customer[], r: Rng): Task {
   const sub = pickOne(cfg.subjects, r);
@@ -194,7 +207,9 @@ export function gradingTask(id: string, cfg: TeacherCfg, kids: Customer[], r: Rn
       score: (i) => ((i === 0) === right ? 1 : 0),
     });
   }
-  return new Task(id, N(`ตรวจการบ้าน${sub.name.th}`, `Grade ${sub.name.en}`, `Tanda ${sub.name.ms ?? sub.name.en}`), steps, undefined, 10);
+  const t = new Task(id, N(`ตรวจการบ้าน${sub.name.th}`, `Grade ${sub.name.en}`, `Tanda ${sub.name.ms ?? sub.name.en}`), steps, undefined, 10);
+  t.group = kids; t.byStage = true;
+  return t;
 }
 
 export function hotelTask(id: string, cfg: HotelCfg, c: Customer, r: Rng, kind: "checkin" | "clean" | "request"): Task {

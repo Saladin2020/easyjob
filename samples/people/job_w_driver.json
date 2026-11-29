@@ -1,0 +1,19 @@
+{
+  "id": "job_w_driver",
+  "name": "Job W Driver",
+  "updatedAt": "2026-11-29T01:41:19.969Z",
+  "selections": {
+    "body": "side_body_tan",
+    "pants": "side_pants_jeans",
+    "shoes": "side_shoes_sneakers",
+    "shirt": "side_shirt_tshirt",
+    "face": "side_face_smile",
+    "accessory": "side_acc_cap",
+    "hair_front": "side_hair_crop_front",
+    "hair_back": "side_hair_crop_back"
+  },
+  "colors": {
+    "shirt": "#c8423a"
+  },
+  "view": "side"
+}

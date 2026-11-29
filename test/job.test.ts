@@ -139,3 +139,36 @@ describe("art", () => {
     expect(opaque).toBeGreaterThan(5000);
   });
 });
+
+describe("people on stage", () => {
+  it("every task names who is shown as a full character: customers, riders, pupils; workers alone otherwise", () => {
+    const seen: Record<string, number> = {};
+    for (const j of doc.jobs) {
+      const s = new ShiftSession(doc, j.id, { minute: toMin(j.shift.start) + 5, day: 1, seed: 3 });
+      for (let n = 0; n < s.total + 2; n++) {
+        const t = s.next(); if (!t) break;
+        const who = t.who();
+        expect(who.length).toBeLessThanOrEqual(3);
+        for (const c of who) expect(doc.customers.some((x) => x.id === c.id)).toBe(true);
+        seen[`${j.kind}:${who.length > 0 ? "people" : "worker"}`] = (seen[`${j.kind}:${who.length > 0 ? "people" : "worker"}`] ?? 0) + 1;
+        while (!t.done) { if (t.mode === "choice") t.choose(t.best()); else t.update(5, { hold: true, press: true }); }
+      }
+    }
+    for (const k of ["driver", "seller", "clinic", "teacher", "hotel", "fisher"]) expect(Object.keys(seen).some((x) => x.startsWith(k + ":"))).toBe(true);
+    expect(seen["teacher:people"]).toBeGreaterThan(0);
+  });
+  it("lessons show the pupils, grading the pupil whose sheet it is", () => {
+    const j = doc.jobs.find((x) => x.kind === "teacher")!;
+    const s = new ShiftSession(doc, j.id, { minute: toMin(j.shift.start) + 5, day: 1, seed: 9 });
+    const kinds = new Set<string>();
+    for (let n = 0; n < s.total; n++) {
+      const t = s.next(); if (!t) break;
+      const w = t.who().map((c) => c.id);
+      if (t.group && t.byStage) expect(w).toHaveLength(1);
+      else if (t.group) expect(w.every((id) => ["adam", "aisyah"].includes(id))).toBe(true);
+      kinds.add(t.byStage ? "grade" : "lesson");
+      while (!t.done) t.mode === "choice" ? t.choose(t.best()) : t.update(5, { hold: true, press: true });
+    }
+    expect(kinds.size).toBeGreaterThan(0);
+  });
+});

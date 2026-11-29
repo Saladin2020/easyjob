@@ -6,7 +6,7 @@ export type Weather = "clear" | "cloudy" | "rain" | "storm" | "wind" | "fog";
 
 /** A villager who shows up as a passenger, shopper, patient, student, guest or fish buyer. `id` is an Easy NPC id. */
 export type Look = "hijab" | "kopiah" | "elder" | "kid" | "auntie" | "uncle" | "student" | "traveller";
-export interface Customer { id: string; name: Name; look: Look; town?: string; /** eats halal only (Muslim households) */ halal?: boolean }
+export interface Customer { id: string; name: Name; look: Look; town?: string; /** Easy Sprite side-view project id for the full character (default job_<look>) */ sprite?: string; /** eats halal only (Muslim households) */ halal?: boolean }
 
 export interface Rank { id: string; name: Name; xp: number; /** wage multiplier */ pay: number }
 export interface Shift { start: string; end: string; /** game minutes each task takes */ taskMinutes: number; /** tasks in a full shift */ tasks: number; /** 0 = Sun … 6 = Sat; missing = every day */ days?: number[] }

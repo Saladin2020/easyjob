@@ -1,0 +1,18 @@
+{
+  "id": "job_kid",
+  "name": "Job Kid",
+  "updatedAt": "2026-11-29T01:41:15.280Z",
+  "selections": {
+    "body": "side_body_child_tan",
+    "pants": "side_pants_shorts",
+    "shoes": "side_shoes_sneakers",
+    "shirt": "side_shirt_tshirt",
+    "face": "side_face_smile",
+    "hair_front": "side_hair_crop_front",
+    "hair_back": "side_hair_crop_back"
+  },
+  "colors": {
+    "shirt": "#d8a838"
+  },
+  "view": "side"
+}

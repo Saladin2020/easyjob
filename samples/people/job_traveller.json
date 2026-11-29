@@ -1,0 +1,19 @@
+{
+  "id": "job_traveller",
+  "name": "Job Traveller",
+  "updatedAt": "2026-11-29T01:41:17.153Z",
+  "selections": {
+    "body": "side_body_light",
+    "pants": "side_pants_jeans",
+    "shoes": "side_shoes_boots",
+    "shirt": "side_shirt_hoodie",
+    "face": "side_face_smile",
+    "accessory": "side_acc_backpack",
+    "hair_front": "side_hair_messy_front",
+    "hair_back": "side_hair_messy_back"
+  },
+  "colors": {
+    "shirt": "#c87a3a"
+  },
+  "view": "side"
+}

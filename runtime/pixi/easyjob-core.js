@@ -79,7 +79,17 @@ var Task = class {
     __publicField(this, "log", []);
     /** extra result data (money from sales, catch, fares) */
     __publicField(this, "gain", { sales: 0, items: [] });
+    /** pupils / riders when no single customer is served (lesson, grading) */
+    __publicField(this, "group");
+    /** show only group[stage % n] (grading: the pupil whose sheet it is) */
+    __publicField(this, "byStage", false);
     this.left = limit;
+  }
+  /** The people on stage for this task (full characters in the view); empty = the worker alone. */
+  who() {
+    if (this.customer) return [this.customer];
+    const g = this.group ?? [];
+    return this.byStage && g.length ? [g[Math.min(this.stage, this.steps.length - 1) % g.length]] : g.slice(0, 3);
   }
   get step() {
     return this.steps[this.stage];
@@ -148,6 +158,9 @@ var DriveTask = class extends Task {
     this.plan = 6.5;
     this.gain.sales = fare;
     void from;
+  }
+  who() {
+    return this.riders.slice(0, 3);
   }
   /** hold = accelerate, release = brake. Stop (v = 0) inside the marker zone. */
   update(dt, inp = {}) {
@@ -278,13 +291,15 @@ function clinicTask(id, cfg, c, r) {
     { prompt: N("\u0E14\u0E39\u0E41\u0E25\u0E2D\u0E22\u0E48\u0E32\u0E07\u0E44\u0E23\u0E14\u0E35?", "Best care?", "Rawatan terbaik?"), options: care.options, score: (i) => i === care.at ? 1 : 0, msg: (i) => i === care.at ? N("\u0E1C\u0E39\u0E49\u0E1B\u0E48\u0E27\u0E22\u0E2D\u0E32\u0E01\u0E32\u0E23\u0E14\u0E35\u0E02\u0E36\u0E49\u0E19 \u0E02\u0E2D\u0E1A\u0E04\u0E38\u0E13\u0E2B\u0E21\u0E2D", "Feeling better, thank you!", "Rasa lebih baik, terima kasih!") : N(`\u0E04\u0E27\u0E23\u0E40\u0E25\u0E37\u0E2D\u0E01: ${careRight.name.th}`, `Should be: ${careRight.name.en}`, `Patut: ${careRight.name.ms ?? careRight.name.en}`) }
   ], c, 20);
 }
-function lessonTask(id, cfg, r) {
+function lessonTask(id, cfg, r, kids = []) {
   const sub = pickOne(cfg.subjects, r);
   const qs = shuffle(sub.questions, r).slice(0, 3);
-  return new Task(id, N(`\u0E2A\u0E2D\u0E19${sub.name.th}`, `Teach ${sub.name.en}`, `Ajar ${sub.name.ms ?? sub.name.en}`), qs.map((q) => {
+  const t = new Task(id, N(`\u0E2A\u0E2D\u0E19${sub.name.th}`, `Teach ${sub.name.en}`, `Ajar ${sub.name.ms ?? sub.name.en}`), qs.map((q) => {
     const m = mixIn(q.a, q.wrong.slice(0, 2), r);
     return { prompt: q.q, options: m.options, score: (i) => i === m.at ? 1 : 0, icon: `subject_${sub.id}` };
   }), void 0, 18);
+  t.group = kids;
+  return t;
 }
 function gradingTask(id, cfg, kids, r) {
   const sub = pickOne(cfg.subjects, r);
@@ -298,7 +313,10 @@ function gradingTask(id, cfg, kids, r) {
       score: (i) => i === 0 === right ? 1 : 0
     });
   }
-  return new Task(id, N(`\u0E15\u0E23\u0E27\u0E08\u0E01\u0E32\u0E23\u0E1A\u0E49\u0E32\u0E19${sub.name.th}`, `Grade ${sub.name.en}`, `Tanda ${sub.name.ms ?? sub.name.en}`), steps, void 0, 10);
+  const t = new Task(id, N(`\u0E15\u0E23\u0E27\u0E08\u0E01\u0E32\u0E23\u0E1A\u0E49\u0E32\u0E19${sub.name.th}`, `Grade ${sub.name.en}`, `Tanda ${sub.name.ms ?? sub.name.en}`), steps, void 0, 10);
+  t.group = kids;
+  t.byStage = true;
+  return t;
 }
 function hotelTask(id, cfg, c, r, kind) {
   if (kind === "checkin") {
@@ -468,7 +486,7 @@ var ShiftSession = class {
     } else if (cfg.kind === "clinic") t = clinicTask(id, cfg, this.customer(), this.r);
     else if (cfg.kind === "teacher") {
       const kids = this.doc.customers.filter((c) => cfg.pupils ? cfg.pupils.includes(c.id) : c.look === "kid" || c.look === "student");
-      t = kind === "lesson" ? lessonTask(id, cfg, this.r) : gradingTask(id, cfg, kids.length ? kids : this.doc.customers, this.r);
+      t = kind === "lesson" ? lessonTask(id, cfg, this.r, kids) : gradingTask(id, cfg, kids.length ? kids : this.doc.customers, this.r);
     } else if (cfg.kind === "hotel") t = hotelTask(id, cfg, this.customer(), this.r, kind);
     else if (cfg.kind === "fisher") {
       const night = this.minute % 1440 >= 1140 || this.minute % 1440 < 300;

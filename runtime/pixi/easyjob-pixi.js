@@ -92,7 +92,7 @@ export async function loadJobs(PIXI, base = "job/", id = "three_towns") {
       for (let k = 6; k < w - 2; k += 14) g.rect(x + k, y + h - 20, 1, 19).fill({ color: 0x2a1c12, alpha: 0.6 });
       root.addChild(g);
       if (has(`icon_${kind}`)) { const ic = sprite(`icon_${kind}`, 0, 0); ic.position.set(x + 6, y + 6); ic.alpha = 0.55; root.addChild(ic); }
-      const n = figs.length, gap = n === 1 ? 0 : n === 2 ? 30 : 26;
+      const n = figs.length, gap = n === 1 ? 0 : n === 2 ? 40 : 30;
       figs.forEach((f, i) => {
         const cx = x + w / 2 + (i - (n - 1) / 2) * gap, feet = y + h - 9;
         root.addChild(new PIXI.Graphics().ellipse(cx, feet + 1, 15, 3).fill({ color: 0x120a06, alpha: 0.45 }));
@@ -145,8 +145,8 @@ export async function loadJobs(PIXI, base = "job/", id = "three_towns") {
         dyn();
       } else {
         const step = t.step;
-        const hasStage = o.figure && stage(who, j.kind, box.x + 6, y, 84, 98);
-        const left = hasStage ? 96 : 0;
+        const hasStage = o.figure && stage(who, j.kind, box.x + 6, y, 96, 98);
+        const left = hasStage ? 108 : 0;
         const hasBust = t.customer && t.mode === "choice";
         if (hasBust) { const b = sprite(`bust_${t.customer.look}`, 0, 0); b.scale.set(2); b.position.set(box.x + 10 + left, y); root.addChild(b); }
         const px = box.x + (hasBust ? 64 : 12) + left;

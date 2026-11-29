@@ -123,7 +123,7 @@ export async function loadJobs(PIXI, base = "job/", id = "three_towns") {
         const z0 = rx0 + ((t.L - t.zone) / (t.L + 30)) * (rx1 - rx0), z1 = rx0 + ((t.L + t.zone) / (t.L + 30)) * (rx1 - rx0), zc = (z0 + z1) / 2;
         road.rect(z0, ry - 2, z1 - z0, 20).fill({ color: 0x6cd470, alpha: 0.35 });
         // the riders wait on the kerb behind the lane (the van drives past in front of them), beside the stop sign
-        who.slice(0, 2).forEach((c, i) => { const f = fig(figKey(c), "left"); if (f) { f.scale.set(2); f.position.set(zc + 22 + i * 22, ry - 2 + 12); layer.addChild(f); } });
+        who.slice(0, 2).forEach((c, i) => { const f = fig(figKey(c), "left"); if (f) { f.scale.set(2); f.position.set(zc + 20 + i * 34, ry - 2 + 12); layer.addChild(f); } });
         const sign = sprite("stop_sign", 0.5, 1); sign.scale.set(2); sign.position.set(zc - 10, ry - 2); layer.addChild(sign);
         const van = sprite("van", 0.5, 1); van.scale.set(3); layer.addChild(van);
         const sp = new PIXI.Graphics(); layer.addChild(sp);

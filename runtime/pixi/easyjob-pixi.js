@@ -226,7 +226,7 @@ export async function loadJobs(PIXI, base = "job/", id = "three_towns") {
     return (key, dir = "right") => {
       const t = tex[key]; if (!t) return null;
       const s = new PIXI.Sprite(new PIXI.Texture({ source: t.source, frame: new PIXI.Rectangle(0, (row[dir] ?? 0) * 48, 48, 48) }));
-      s.anchor.set(0.5, 1); return s;
+      s.anchor.set(0.5, 1); s.__fig = `${key}:${dir}`; return s;
     };
   }
 
